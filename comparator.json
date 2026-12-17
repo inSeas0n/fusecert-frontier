@@ -1,21 +1,72 @@
 {
-  "schema_version": "1.0",
-  "comparator_hash": "d2d784a7bb9bd1f43c2e933d649816530affb9fe05ded4c39434b53792e5bfb6",
-  "toolchain": "leanprover/lean4:v4.37.0",
-  "lean_root": "lean",
-  "challenge_file": "lean/Challenge.lean",
-  "umbrella_file": "lean/FuseCert.lean",
-  "export_module": "FuseCert",
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "FuseCert",
+  "theorem_names": [
+    "FuseCert.core_inhabitation_witness",
+    "FuseCert.bisim_traversal_fusion",
+    "FuseCert.disjoint_state_fusion",
+    "FuseCert.disjoint_three_stage_fusion",
+    "FuseCert.bug1a_gibbons_not_fusion_safe",
+    "FuseCert.t4_pairwise_all_fuse",
+    "FuseCert.bug1b_triple4_not_global_fusion3",
+    "FuseCert.singleton_3state_pairwise_implies_joint",
+    "FuseCert.singleton_3state_pairwise_fusion_implies_joint_fusion",
+    "FuseCert.retract_local_implies_global",
+    "FuseCert.groupFold_retract_sound",
+    "FuseCert.groupFold_global_equivalence",
+    "FuseCert.relTag_retract_sound",
+    "FuseCert.relTag_global_equivalence",
+    "FuseCert.bug2_no_max_only_retractor",
+    "FuseCert.adt_layout_roundtrip",
+    "FuseCert.adt_layout_injective",
+    "FuseCert.adt_rewrite_compose_sound",
+    "FuseCert.dred_packRelColKey_roundtrip",
+    "FuseCert.dred_packRelColKey_injective",
+    "FuseCert.dred_packOpClassKey_roundtrip",
+    "FuseCert.dred_pack8x32Key_roundtrip",
+    "FuseCert.dred_packRelArity_roundtrip",
+    "FuseCert.bug3_u32_relid_not_injective",
+    "FuseCert.rw_quotient_raw",
+    "FuseCert.rw_quotient_non_interference",
+    "FuseCert.rw_quotient_visible_idempotence",
+    "FuseCert.rw_quotient_visible_commute",
+    "FuseCert.rw_quotient_trace_sound",
+    "FuseCert.bug4_passes_all_depth1_from_init",
+    "FuseCert.bug4_no_record_quotient",
+    "FuseCert.fusecert_bundle_sound"
+  ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "d2d784a7bb9bd1f43c2e933d649816530affb9fe05ded4c39434b53792e5bfb6",
   "file_sha256": {
+    "lean/Challenge.lean": "76797ac8ab0c1b2d0cff5f1c129d0469c99e3a448360e1be63fbf0e2dc1ccbb3",
+    "lean/FuseCert.lean": "179fff0b6b10f3c14264ace61fcc81dfaaf08b807fae7f945364480ada65c695",
     "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
     "lean/lakefile.toml": "457841c94eecfe083a32291f0fab930f1e350e4d8f83c41972637dc9bccd2362",
-    "lean/lake-manifest.json": "b18b18d803ef9f2aeb37b8f56119b6b1db7d0c2f2129cdde3968b5e1b9e9a60a",
-    "lean/Challenge.lean": "76797ac8ab0c1b2d0cff5f1c129d0469c99e3a448360e1be63fbf0e2dc1ccbb3",
-    "lean/FuseCert.lean": "179fff0b6b10f3c14264ace61fcc81dfaaf08b807fae7f945364480ada65c695"
+    "lean/lake-manifest.json": "b18b18d803ef9f2aeb37b8f56119b6b1db7d0c2f2129cdde3968b5e1b9e9a60a"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 32,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool, 0 bv_decide, 0 grind; across 32 Challenge.lean headline theorems: 7 zero-axiom, 9 propext-only, 1 [propext, Quot.sound], 15 [propext, Classical.choice, Quot.sound]); full NDJSON export replays cleanly across lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo fusecert-frontier --paranoid --palomar-ready --pretty"
   }
 }
