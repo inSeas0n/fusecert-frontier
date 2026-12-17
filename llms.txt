@@ -1,4 +1,4 @@
-# FuseCert (`inSeas0n/fusecert-frontier`, v1.0.0)
+# FuseCert (`inSeas0n/fusecert-frontier`, v1.0.0, DOI `10.5281/zenodo.25325704`, Concept DOI `10.5281/zenodo.25325703`)
 > Proof-Carrying Certifier uniting exact product-automaton traversal fusion (`FC1`), relational retractable folds (`FC2`), composable disjoint ADT bit-layouts (`FC3`), and read-write record-quotient & exploration-floor certification (`FC4`) across Pure-`Init` Lean `4.37.0`, Z3 `5.5.0`, and zero-FMA `C++20/AVX-512` (`0 B` GPU). Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com); not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
 
 ## Core Entrypoints

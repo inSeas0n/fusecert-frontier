@@ -9,7 +9,7 @@
 <p align="center">
   <a href="lean/VerifyAxioms.lean"><img src="https://img.shields.io/badge/Lean_4.37.0-106_Theorems_%C2%B7_0_Mathlib-1a73e8?style=flat-square" alt="Lean 4.37.0"></a>
   <a href="formalization.yaml"><img src="https://img.shields.io/badge/Kernels-5%2F5_Paranoid_%2B_Palomar-188038?style=flat-square" alt="5-Kernel Audit"></a>
-  <a href="artifacts/golden_vectors.json"><img src="https://img.shields.io/badge/Parity-21%2F21_%C2%B7_0_Drift-0f9d58?style=flat-square" alt="3-Way Parity"></a>
+  <a href="https://doi.org/10.5281/zenodo.25325704"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25325704.svg" alt="Zenodo DOI"></a>
   <a href="https://github.com/inSeas0n/fusecert-frontier/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/fusecert-frontier/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0--1.0_%2F_CC--BY--4.0-5f6368?style=flat-square" alt="Licenses"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/Agent_Index-llms.txt-7472fe?style=flat-square" alt="Agent Index"></a>
@@ -76,4 +76,4 @@ uv run --no-sync pytest -v && uv run --no-sync ruff check . && uv run --no-sync 
 ## Licensing & AI Assistance
 
 - **AI Assistance:** Assisted by **Gemini 4 Neon xHigh**; all theorems, certificates, native kernels, and numerical artifacts are machine-checked via Lean `4.37.0`, 5 proof kernels, Z3, and `pytest`.
-- **Hybrid Licensing:** Code under **[MIT](LICENSE)**; Lean proofs, golden vectors, and sealed data under **[CC0-1.0](LICENSE-DATA-CC0)**; technical report (`paper/`) under **[CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0)**. Manifest: [SHA256SUMS.txt](SHA256SUMS.txt) · Metadata: [CITATION.cff](CITATION.cff), [codemeta.json](codemeta.json).
+- **Hybrid Licensing:** Code under **[MIT](LICENSE)**; Lean proofs, golden vectors, and sealed data under **[CC0-1.0](LICENSE-DATA-CC0)**; technical report (`paper/`) under **[CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0)**. Zenodo DOI: [10.5281/zenodo.25325704](https://doi.org/10.5281/zenodo.25325704) (Concept: [10.5281/zenodo.25325703](https://doi.org/10.5281/zenodo.25325703)) · [SHA256SUMS.txt](SHA256SUMS.txt) · [CITATION.cff](CITATION.cff) · [codemeta.json](codemeta.json).

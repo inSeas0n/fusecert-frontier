@@ -4,6 +4,14 @@ type: software
 title: "FuseCert: Proof-Carrying Stateful Traversal Fusion, Retractable Incremental Folds, Composable ADT Bit-Layouts, and Read-Write Interface Certifier"
 version: "1.0.0"
 date-released: "2026-12-17"
+doi: "10.5281/zenodo.25325704"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25325704"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25325703"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - MIT
   - CC0-1.0
