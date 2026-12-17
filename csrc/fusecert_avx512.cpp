@@ -9,9 +9,11 @@
 #include <intrin.h>
 #pragma float_control(precise, on, push)
 #pragma fp_contract(off)
-#elif defined(__x86_64__) || defined(_M_X64)
+#else
+#if defined(__x86_64__) || defined(_M_X64)
 #include <cpuid.h>
 #include <immintrin.h>
+#endif
 #if defined(__clang__)
 #pragma float_control(precise, on, push)
 #pragma STDC FP_CONTRACT OFF
@@ -51,7 +53,7 @@ bool detect_avx512f_once() noexcept {
 
 static const bool kHasAvx512F = detect_avx512f_once();
 
-inline bool use_avx512f(int32_t force_scalar) noexcept {
+[[maybe_unused]] inline bool use_avx512f(int32_t force_scalar) noexcept {
 #if defined(__AVX512F__)
     return (force_scalar == 0) && kHasAvx512F;
 #else
@@ -451,6 +453,8 @@ FC_API int32_t fc_retractable_group_fold_avx512(
             total_sum_sq += lane_sq[k];
         }
     }
+#else
+    (void)force_scalar;
 #endif
 
     // Honest non-vectorized scalar reference / tail
@@ -556,6 +560,8 @@ FC_API int32_t fc_pack_unpack_adt64_avx512(
             }
         }
     }
+#else
+    (void)force_scalar;
 #endif
 
 #if defined(_MSC_VER)
@@ -638,6 +644,8 @@ FC_API int32_t fc_pack_unpack_adt64_generic(
             }
         }
     }
+#else
+    (void)force_scalar;
 #endif
 
 #if defined(_MSC_VER)
@@ -757,6 +765,8 @@ FC_API int32_t fc_eval_rw_batch_avx512(
             total_checks += 24;
         }
     }
+#else
+    (void)force_scalar;
 #endif
 
 #if defined(_MSC_VER)

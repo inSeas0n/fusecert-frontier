@@ -16,7 +16,7 @@
 </p>
 
 <!-- fleet:constellation:start -->
-> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal Verification & Silicon](https://jordanendres.com/systems) · Related: [`dred-egglog`](https://github.com/inSeas0n/dred-egglog) · [`MathAbstract`](https://github.com/inSeas0n/MathAbstract) · [`qeccert-frontier`](https://github.com/inSeas0n/qeccert-frontier) · [`eqabscert-frontier`](https://github.com/inSeas0n/eqabscert-frontier) · [Agent Index](llms.txt) · [All Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar II · Silicon & ML](https://jordanendres.com/systems) · `Neural & Tensor Compilers` · Related: [`dred-egglog`](https://github.com/inSeas0n/dred-egglog) · [`MathAbstract`](https://github.com/inSeas0n/MathAbstract) · [`einsumcert-frontier`](https://github.com/inSeas0n/einsumcert-frontier) · [`simdcert-frontier`](https://github.com/inSeas0n/simdcert-frontier) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
 # FuseCert (`v1.0.0`): Proof-Carrying Traversal Fusion, Retractable Folds, ADT Layouts & RW Certifier
@@ -64,13 +64,13 @@ sha256sum -c SHA256SUMS.txt
 uv sync --locked --extra dev
 uv run --no-sync fusecert verify-golden
 uv run --no-sync fusecert certify-fusion --demo disjoint
-uv run --no-sync fusecert certify-layout --demo relcol32_bug3   # BUG3 fail-closed (rc=1)
+uv run --no-sync fusecert certify-layout --demo relcol32_bug3   # BUG3 fail-closed (rc=2)
 uv run --no-sync fusecert audit-channel1
 lake -d lean build
 lake -d lean env lean -D warningAsError=true -D warn.sorry=true -D linter.unusedSimpArgs=true -D linter.unusedVariables=true lean/VerifyAxioms.lean
 (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
 uv run --no-sync python proofs/symbolic/verify_fusecert_z3.py
-uv run --no-sync pytest -v && uv run --no-sync ruff check && uv run --no-sync ty check
+uv run --no-sync pytest -v && uv run --no-sync ruff check . && uv run --no-sync ty check
 ```
 
 ## Licensing & AI Assistance

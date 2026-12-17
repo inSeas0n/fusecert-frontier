@@ -1,59 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="FuseCert v1.0.0: Proof-Carrying Traversal Fusion, Retractable Folds, ADT Layouts and Read-Write Interface Certifier">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 418" width="900" height="418" role="img" aria-labelledby="fusecert-hero-dark-t fusecert-hero-dark-d">
+  <title id="fusecert-hero-dark-t">FuseCert: Fusion &amp; Layout Certifier</title>
+  <desc id="fusecert-hero-dark-d">Stateful Traversal Fusion, Retractable Folds, Composable ADT Layouts &amp; RW Laws</desc>
   <defs>
-    <linearGradient id="fc-d-top" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4285F4"/>
-      <stop offset="33%" stop-color="#EA4335"/>
-      <stop offset="66%" stop-color="#FBBC04"/>
-      <stop offset="100%" stop-color="#34A853"/>
+    <linearGradient id="fusecert-hero-dark-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4C96FF"/>
+      <stop offset="20%" stop-color="#A8A7FF"/>
+      <stop offset="44%" stop-color="#FF62A1"/>
+      <stop offset="58%" stop-color="#FF595E"/>
+      <stop offset="76%" stop-color="#FFD22E"/>
+      <stop offset="90%" stop-color="#1CD173"/>
+      <stop offset="100%" stop-color="#79C7FF"/>
     </linearGradient>
-    <linearGradient id="fc-d-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="100%" stop-color="#161B22"/>
-    </linearGradient>
-    <clipPath id="fc-d-clip">
-      <rect x="2" y="2" width="896" height="408" rx="18"/>
+    <clipPath id="fusecert-hero-dark-card-clip">
+      <rect x="8" y="8" width="884" height="402" rx="20"/>
     </clipPath>
+    <radialGradient id="fusecert-hero-dark-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#4C96FF" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#4C96FF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#4C96FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fusecert-hero-dark-emb-bg" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#17243D"/>
+      <stop offset="58%" stop-color="#0D1422"/>
+      <stop offset="100%" stop-color="#070A12"/>
+    </radialGradient>
   </defs>
-  <g clip-path="url(#fc-d-clip)">
-    <rect x="2" y="2" width="896" height="408" rx="18" fill="url(#fc-d-bg)" stroke="#30363D" stroke-width="1.5"/>
-    <rect x="2" y="2" width="896" height="5" fill="url(#fc-d-top)"/>
-    <text x="34" y="54" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="36" font-weight="700" fill="#F3F6FC">FuseCert</text>
-    <rect x="206" y="29" width="84" height="28" rx="14" fill="#1B2E4B" stroke="#3B69B0" stroke-width="1"/>
-    <text x="248" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#7CC0FF" style="font-variant-numeric:tabular-nums">v1.0.0</text>
-    <rect x="302" y="29" width="132" height="28" rx="14" fill="#133429" stroke="#288A61" stroke-width="1"/>
-    <text x="368" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#57E8A8" style="font-variant-numeric:tabular-nums">0 B GPU · CPU</text>
-    <rect x="446" y="29" width="126" height="28" rx="14" fill="#2A1F46" stroke="#6D4EC9" stroke-width="1"/>
-    <text x="509" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C49BFF" style="font-variant-numeric:tabular-nums">5/5 Kernels</text>
-    <text x="34" y="88" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="16" font-weight="500" fill="#C2C9D6">Proof-Carrying Traversal Fusion, Retractable Folds, ADT Layouts &amp; RW Certifier</text>
-
-    <g transform="translate(34,116)">
-      <rect width="406" height="120" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
-      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#7CC0FF">PURE-INIT LEAN 4.37.0 + PALOMAR</text>
-      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="700" fill="#F3F6FC" style="font-variant-numeric:tabular-nums">106 Theorems · 5/5 Kernels</text>
-      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6" style="font-variant-numeric:tabular-nums">88 public · 0 Mathlib · 10/10 neg · 11/11 Z3</text>
-    </g>
-
-    <g transform="translate(460,116)">
-      <rect width="406" height="120" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
-      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#57E8A8">3-WAY SEMANTIC FIDELITY</text>
-      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="700" fill="#F3F6FC" style="font-variant-numeric:tabular-nums">21 / 21 Checks · 0 Drift</text>
-      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6">Lean ↔ Z3/Python ↔ C++20/AVX-512 · SHA-256</text>
-    </g>
-
-    <g transform="translate(34,252)">
-      <rect width="406" height="120" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
-      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C49BFF">ZEN 5 AVX-512F SILICON SPEEDUPS</text>
-      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="700" fill="#F3F6FC" style="font-variant-numeric:tabular-nums">17.32× Fold · 897.8× vs Py</text>
-      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6" style="font-variant-numeric:tabular-nums">FC1 1.85× · FC3 3.87× · FC4 2.91× · 0 drift</text>
-    </g>
-
-    <g transform="translate(460,252)">
-      <rect width="406" height="120" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
-      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#FFD166">COHORT A/C + CHANNEL-1 AUDITS</text>
-      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="25" font-weight="700" fill="#F3F6FC" style="font-variant-numeric:tabular-nums">156/256 Fail · 12/12 Blocked</text>
-      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6" style="font-variant-numeric:tabular-nums">14/14 Flink · dred-egglog &amp; MathAbstract</text>
-    </g>
-
-    <text x="34" y="398" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#B5C0D2">Jordan D. Endres (Independent Researcher) · MIT / CC0-1.0 / CC-BY-4.0 · 0 Sibling Writes</text>
+  <rect x="8" y="8" width="884" height="402" rx="20" fill="#141619" stroke="#2C313C" stroke-width="1.2"/>
+  <g clip-path="url(#fusecert-hero-dark-card-clip)">
+    <rect x="8" y="8" width="884" height="402" fill="url(#fusecert-hero-dark-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#fusecert-hero-dark-crown)"/>
+  </g>
+  <g>
+    <circle cx="104.0" cy="112.0" r="66.0" fill="url(#fusecert-hero-dark-emb-bg)" stroke="#2E4E80" stroke-width="2.5"/>
+    <rect x="62.0" y="81.9" width="83.9" height="60.2" rx="9" fill="#0B101C" stroke="#4C96FF" stroke-width="1.6"/>
+    <line x1="77.6" y1="74.9" x2="77.6" y2="83.9" stroke="#79C7FF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="77.6" y1="140.1" x2="77.6" y2="149.1" stroke="#6FE8B0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="90.8" y1="74.9" x2="90.8" y2="83.9" stroke="#79C7FF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="90.8" y1="140.1" x2="90.8" y2="149.1" stroke="#6FE8B0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="104.0" y1="74.9" x2="104.0" y2="83.9" stroke="#79C7FF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="104.0" y1="140.1" x2="104.0" y2="149.1" stroke="#6FE8B0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="117.2" y1="74.9" x2="117.2" y2="83.9" stroke="#79C7FF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="117.2" y1="140.1" x2="117.2" y2="149.1" stroke="#6FE8B0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="130.4" y1="74.9" x2="130.4" y2="83.9" stroke="#79C7FF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="130.4" y1="140.1" x2="130.4" y2="149.1" stroke="#6FE8B0" stroke-width="2" stroke-linecap="round"/>
+    <rect x="69.0" y="88.9" width="8.3" height="8.5" rx="3.5" fill="#4C96FF" opacity="0.92"/>
+    <rect x="81.4" y="88.9" width="8.3" height="8.5" rx="3.5" fill="#4C96FF" opacity="0.92"/>
+    <rect x="93.7" y="88.9" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="106.0" y="88.9" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="118.3" y="88.9" width="8.3" height="8.5" rx="3.5" fill="#8D8BFF" opacity="0.92"/>
+    <rect x="130.6" y="88.9" width="8.3" height="8.5" rx="3.5" fill="#FFD22E" opacity="0.92"/>
+    <rect x="69.0" y="101.5" width="8.3" height="8.5" rx="3.5" fill="#4C96FF" opacity="0.92"/>
+    <rect x="81.4" y="101.5" width="8.3" height="8.5" rx="3.5" fill="#1CD173" opacity="0.92"/>
+    <rect x="93.7" y="101.5" width="8.3" height="8.5" rx="3.5" fill="#1CD173" opacity="0.92"/>
+    <rect x="106.0" y="101.5" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="118.3" y="101.5" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="130.6" y="101.5" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="69.0" y="114.0" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="81.4" y="114.0" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="93.7" y="114.0" width="8.3" height="8.5" rx="3.5" fill="#1CD173" opacity="0.92"/>
+    <rect x="106.0" y="114.0" width="8.3" height="8.5" rx="3.5" fill="#FFD22E" opacity="0.92"/>
+    <rect x="118.3" y="114.0" width="8.3" height="8.5" rx="3.5" fill="#FFD22E" opacity="0.92"/>
+    <rect x="130.6" y="114.0" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="69.0" y="126.5" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="81.4" y="126.5" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="93.7" y="126.5" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="106.0" y="126.5" width="8.3" height="8.5" rx="3.5" fill="#8D8BFF" opacity="0.92"/>
+    <rect x="118.3" y="126.5" width="8.3" height="8.5" rx="3.5" fill="#1F293B" opacity="0.55"/>
+    <rect x="130.6" y="126.5" width="8.3" height="8.5" rx="3.5" fill="#FF595E" opacity="0.92"/>
+  </g>
+  <g transform="translate(208.0,50.0)">
+    <path d="M 0 -8.0 A 8.0 8.0 0 0 1 8.0 0" fill="none" stroke="#4285F4" stroke-width="3.4"/>
+    <path d="M 8.0 0 A 8.0 8.0 0 0 1 0 8.0" fill="none" stroke="#EA4335" stroke-width="3.4"/>
+    <path d="M 0 8.0 A 8.0 8.0 0 0 1 -8.0 0" fill="none" stroke="#FBBC04" stroke-width="3.4"/>
+    <path d="M -8.0 0 A 8.0 8.0 0 0 1 0 -8.0" fill="none" stroke="#34A853" stroke-width="3.4"/>
+    <circle cx="0" cy="0" r="3.7" fill="#141619"/>
+  </g>
+  <text x="226" y="55.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.6" font-weight="700" letter-spacing="0.35" fill="#8EBCFF">PURE-INIT LEAN 4.37.0 + Z3 + AVX-512F · v1.0.0 · 0 B GPU</text>
+  <text x="198" y="106" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="33.5" font-weight="800" letter-spacing="-0.6" fill="#F0F2F5">FuseCert: Fusion &amp; Layout Certifier</text>
+  <text x="198" y="137" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#C7CDD6">Stateful Traversal Fusion, Retractable</text>
+  <text x="198" y="170" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#C7CDD6">Folds, Composable ADT Layouts &amp; RW Laws</text>
+  <g transform="translate(32.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#424087" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#8D8BFF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">106 Lean + 10 Neg</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#BCB9FF">88 pub · 0 sorry · 0 Mathlib</text>
+  </g>
+  <g transform="translate(458.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#2E4E80" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#4C96FF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">17.32× AVX-512F</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#8EBCFF">4,762 M/s FC2 · 3,058 M/s FC3</text>
+  </g>
+  <g transform="translate(32.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#245E46" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#1CD173"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">21/21 0-Drift</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#6FE8B0">11/11 Z3 · 156/256 G-O refuted</text>
+  </g>
+  <g transform="translate(458.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#6B561B" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#FFD22E"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">12/12 Red-Team</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#FFE074">6/6 dred keys · 14/14 Flink</text>
   </g>
 </svg>
