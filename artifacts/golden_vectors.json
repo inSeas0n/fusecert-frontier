@@ -1,0 +1,190 @@
+{
+  "schema_version": "fusecert-golden-v1",
+  "lean_version": "4.37.0",
+  "fc1_disjoint_cases": [
+    {
+      "name": "disjoint_empty",
+      "sa0": 3,
+      "sb0": 5,
+      "inputs": [],
+      "seq_sa": 3,
+      "seq_sb": 5,
+      "seq_out": [],
+      "fused_sa": 3,
+      "fused_sb": 5,
+      "fused_out": [],
+      "parity": true
+    },
+    {
+      "name": "disjoint_short",
+      "sa0": 1,
+      "sb0": 2,
+      "inputs": [3, 7, 11, 4],
+      "seq_sa": 10,
+      "seq_sb": 1,
+      "seq_out": [6, 1, 3, 5],
+      "fused_sa": 10,
+      "fused_sb": 1,
+      "fused_out": [6, 1, 3, 5],
+      "parity": true
+    },
+    {
+      "name": "disjoint_wrap16",
+      "sa0": 15,
+      "sb0": 14,
+      "inputs": [15, 1, 9, 12, 0, 8, 6, 13],
+      "seq_sa": 15,
+      "seq_sb": 6,
+      "seq_out": [12, 15, 7, 11, 7, 3, 13, 8],
+      "fused_sa": 15,
+      "fused_sb": 6,
+      "fused_out": [12, 15, 7, 11, 7, 3, 13, 8],
+      "parity": true
+    }
+  ],
+  "fc1_bug1a_gibbons": {
+    "s0": 1,
+    "inputs": [1, 0],
+    "seq_state": 1,
+    "seq_out": [0, 1],
+    "fused_state": 0,
+    "fused_out": [0, 1],
+    "fuses": false
+  },
+  "fc1_bug1b_triple4": {
+    "s0": 0,
+    "length": 2,
+    "seq_state": 2,
+    "fused_state": 3,
+    "fuses": false
+  },
+  "fc2_group_fold_cases": [
+    {
+      "name": "group_golden_trace",
+      "ops": [{"op": "add", "val": 10}, {"op": "add", "val": -3}, {"op": "add", "val": 7}, {"op": "del", "val": -3}, {"op": "add", "val": 4}, {"op": "del", "val": 10}],
+      "sum": 11,
+      "count": 2,
+      "sum_sq": 65
+    },
+    {
+      "name": "group_full_cancel",
+      "ops": [{"op": "add", "val": 42}, {"op": "add", "val": -17}, {"op": "del", "val": 42}, {"op": "del", "val": -17}],
+      "sum": 0,
+      "count": 0,
+      "sum_sq": 0
+    },
+    {
+      "name": "group_multi_retract",
+      "ops": [{"op": "add", "val": 100}, {"op": "add", "val": -50}, {"op": "add", "val": 25}, {"op": "add", "val": -50}, {"op": "del", "val": -50}, {"op": "add", "val": 7}],
+      "sum": 82,
+      "count": 4,
+      "sum_sq": 13174
+    }
+  ],
+  "fc2_reltag_cases": [
+    {
+      "name": "reltag_0_1_2_1_0",
+      "ops": [{"op": "add", "val": 11}, {"op": "add", "val": 22}, {"op": "del", "val": 11}, {"op": "del", "val": 22}],
+      "count": 0,
+      "valid": false
+    },
+    {
+      "name": "reltag_overflow_retain",
+      "ops": [{"op": "add", "val": 5}, {"op": "add", "val": 9}, {"op": "add", "val": 13}, {"op": "del", "val": 9}],
+      "count": 2,
+      "valid": true
+    }
+  ],
+  "fc2_bug2_max_info_loss": {
+    "bag_a": [0, 2],
+    "bag_b": [1, 2],
+    "max_before_a": 2,
+    "max_before_b": 2,
+    "max_after_del2_a": 0,
+    "max_after_del2_b": 1
+  },
+  "fc3_dred_pack_cases": [
+    {
+      "name": "relcol_deadbeef",
+      "rel": 4660,
+      "col": 171,
+      "cid": 3735928559,
+      "packed": 5124462360772335,
+      "unpacked_rel": 4660,
+      "unpacked_col": 171,
+      "unpacked_cid": 3735928559
+    },
+    {
+      "name": "relcol_zero",
+      "rel": 0,
+      "col": 0,
+      "cid": 0,
+      "packed": 0,
+      "unpacked_rel": 0,
+      "unpacked_col": 0,
+      "unpacked_cid": 0
+    },
+    {
+      "name": "relcol_max",
+      "rel": 65535,
+      "col": 255,
+      "cid": 4294967295,
+      "packed": 72057594037927935,
+      "unpacked_rel": 65535,
+      "unpacked_col": 255,
+      "unpacked_cid": 4294967295
+    },
+    {
+      "name": "relcol_mid",
+      "rel": 1025,
+      "col": 3,
+      "cid": 987654321,
+      "packed": 1127013291026609,
+      "unpacked_rel": 1025,
+      "unpacked_col": 3,
+      "unpacked_cid": 987654321
+    }
+  ],
+  "fc3_dred_relarity_cases": [
+    {
+      "name": "relarity_sample",
+      "rel": 1025,
+      "arity": 4,
+      "packed": 262404,
+      "unpacked_rel": 1025,
+      "unpacked_arity": 4
+    },
+    {
+      "name": "relarity_max",
+      "rel": 65535,
+      "arity": 255,
+      "packed": 16777215,
+      "unpacked_rel": 65535,
+      "unpacked_arity": 255
+    }
+  ],
+  "fc3_bug3_u32_collision": {
+    "rel1": 3204448256,
+    "rel2": 1073741824,
+    "col": 0,
+    "cid": 0,
+    "packed1": 0,
+    "packed2": 0
+  },
+  "fc4_rw_ideal_trace": {
+    "m": 4,
+    "writes": [[0, 1], [2, 1], [0, 0], [3, 1]],
+    "final_reads": [0, 0, 1, 1]
+  },
+  "fc4_bug4_depth_bomb": {
+    "depth1_all_pass": true,
+    "depth2_state": [1, 1],
+    "depth2_read0": 0,
+    "depth2_read1": 1,
+    "expected_raw0": 1
+  },
+  "sha256_self_test": {
+    "input": "fusecert-v1.0.0",
+    "digest": "e327d2e22b81ac943db45fb5e52561c70aefd1e84ec8356d824b7aa600211d65"
+  }
+}

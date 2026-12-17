@@ -1,0 +1,15 @@
+name = "fusecert"
+version = "1.0.0"
+defaultTargets = ["FuseCert", "Challenge"]
+
+[leanOptions]
+warningAsError = true
+warn.sorry = true
+linter.unusedSimpArgs = true
+linter.unusedVariables = true
+
+[[lean_lib]]
+name = "FuseCert"
+
+[[lean_lib]]
+name = "Challenge"

@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fusecert"
+version = "1.0.0"
+description = "Proof-Carrying Stateful Traversal Fusion, Retractable Incremental Folds, Composable ADT Bit-Layouts, and Read-Write Interface Certifier"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+keywords = [
+  "formal-verification",
+  "lean4",
+  "z3",
+  "avx-512",
+  "traversal-fusion",
+  "retractable-folds",
+  "adt-layout",
+  "read-write-interface",
+]
+dependencies = [
+  "z3-solver>=4.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.8.0",
+  "ty>=0.0.1a1",
+]
+
+[project.scripts]
+fusecert = "fusecert.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fusecert"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = ["-ra"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.ty.src]
+include = ["src", "proofs", "bench", "tests"]

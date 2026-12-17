@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use FuseCert in research or software, please cite it using the metadata below."
+type: software
+title: "FuseCert: Proof-Carrying Stateful Traversal Fusion, Retractable Incremental Folds, Composable ADT Bit-Layouts, and Read-Write Interface Certifier"
+version: "1.0.0"
+date-released: "2026-12-17"
+license:
+  - MIT
+  - CC0-1.0
+repository-code: "https://github.com/inSeas0n/fusecert-frontier"
+url: "https://jordanendres.com"
+authors:
+  - family-names: Endres
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - formal-verification
+  - lean4
+  - z3
+  - avx-512
+  - stateful-traversal-fusion
+  - retractable-folds
+  - adt-bit-layout
+  - read-write-interface
+abstract: >-
+  FuseCert is a proof-carrying certifier uniting exact product-automaton stateful
+  traversal fusion (FC1), relational invariant verification for retractable
+  incremental streaming folds (FC2), composable disjoint bitfield ADT layout
+  bijections (FC3), and global read-write record-quotient & exploration-floor
+  certification (FC4), backed by a Pure-Init Lean 4.37.0 proof tower, Z3
+  symbolic verification, and a zero-dependency zero-FMA C++20/AVX-512 native
+  library with 3-way semantic-fidelity parity.

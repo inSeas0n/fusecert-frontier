@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "comparator_hash": "d2d784a7bb9bd1f43c2e933d649816530affb9fe05ded4c39434b53792e5bfb6",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "lean_root": "lean",
+  "challenge_file": "lean/Challenge.lean",
+  "umbrella_file": "lean/FuseCert.lean",
+  "export_module": "FuseCert",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "file_sha256": {
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "457841c94eecfe083a32291f0fab930f1e350e4d8f83c41972637dc9bccd2362",
+    "lean/lake-manifest.json": "b18b18d803ef9f2aeb37b8f56119b6b1db7d0c2f2129cdde3968b5e1b9e9a60a",
+    "lean/Challenge.lean": "76797ac8ab0c1b2d0cff5f1c129d0469c99e3a448360e1be63fbf0e2dc1ccbb3",
+    "lean/FuseCert.lean": "179fff0b6b10f3c14264ace61fcc81dfaaf08b807fae7f945364480ada65c695"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "FuseCert: Proof-Carrying Stateful Traversal Fusion, Retractable Incremental Folds, Composable ADT Bit-Layouts, and Read-Write Interface Certifier",
+  "version": "1.0.0",
+  "datePublished": "2026-12-17",
+  "codeRepository": "https://github.com/inSeas0n/fusecert-frontier",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "programmingLanguage": [
+    "Lean 4",
+    "Python",
+    "C++20"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com"
+    }
+  ],
+  "description": "Proof-carrying certifier uniting stateful traversal fusion (FC1), retractable incremental folds (FC2), composable disjoint bitfield ADT layouts (FC3), and global read-write record-quotient & exploration-floor verification (FC4) across Lean 4.37.0, Z3, and C++20/AVX-512."
+}

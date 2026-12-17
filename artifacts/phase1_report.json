@@ -1,0 +1,570 @@
+{
+  "schema_version": "fusecert-phase1-report-v1",
+  "version": "1.0.0",
+  "platform": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "python": "3.14.10",
+    "z3": "5.5.0",
+    "gpu_bytes_allocated": 0
+  },
+  "all_cohorts_passed": true,
+  "cohort_a": {
+    "all_passed": true,
+    "elapsed_ms": 173.86,
+    "three_way_golden_parity": {
+      "three_way_parity": true,
+      "checks_passed": 21,
+      "mismatches": 0,
+      "golden_sha256": "4cf8478409b6b8d19e40a6bfe48bd86b3731b7f4e51a4c2160eab2561c65b02a",
+      "lean_version": "4.37.0",
+      "schema_version": "fusecert-golden-v1"
+    },
+    "gibbons_oliveira_256": {
+      "total": 256,
+      "failing": 156,
+      "passing": 100,
+      "max_shortest_counterexample_len": 2,
+      "gibbons_stage_code": 120,
+      "gibbons_stage_code_in_failing": true
+    },
+    "sharp_3state_unsat": true,
+    "bug1b_triple4_rejected": true,
+    "exponential_2powt_scaling": [
+      {
+        "t": 1,
+        "num_stages": 3,
+        "num_states": 2,
+        "expected_shortest_len": 2,
+        "verified_shorter_matches": true,
+        "verified_witness_diverges": true,
+        "seq_state_at_2powt": 1,
+        "fused_state_at_2powt": 0,
+        "bfs_confirmed_shortest_len": 2
+      },
+      {
+        "t": 2,
+        "num_stages": 5,
+        "num_states": 2,
+        "expected_shortest_len": 4,
+        "verified_shorter_matches": true,
+        "verified_witness_diverges": true,
+        "seq_state_at_2powt": 1,
+        "fused_state_at_2powt": 0,
+        "bfs_confirmed_shortest_len": 4
+      },
+      {
+        "t": 3,
+        "num_stages": 7,
+        "num_states": 2,
+        "expected_shortest_len": 8,
+        "verified_shorter_matches": true,
+        "verified_witness_diverges": true,
+        "seq_state_at_2powt": 1,
+        "fused_state_at_2powt": 0,
+        "bfs_confirmed_shortest_len": 8
+      },
+      {
+        "t": 4,
+        "num_stages": 9,
+        "num_states": 2,
+        "expected_shortest_len": 16,
+        "verified_shorter_matches": true,
+        "verified_witness_diverges": true,
+        "seq_state_at_2powt": 1,
+        "fused_state_at_2powt": 0,
+        "bfs_confirmed_shortest_len": null
+      },
+      {
+        "t": 5,
+        "num_stages": 11,
+        "num_states": 2,
+        "expected_shortest_len": 32,
+        "verified_shorter_matches": true,
+        "verified_witness_diverges": true,
+        "seq_state_at_2powt": 1,
+        "fused_state_at_2powt": 0,
+        "bfs_confirmed_shortest_len": null
+      },
+      {
+        "t": 6,
+        "num_stages": 13,
+        "num_states": 2,
+        "expected_shortest_len": 64,
+        "verified_shorter_matches": true,
+        "verified_witness_diverges": true,
+        "seq_state_at_2powt": 1,
+        "fused_state_at_2powt": 0,
+        "bfs_confirmed_shortest_len": null
+      },
+      {
+        "t": 7,
+        "num_stages": 15,
+        "num_states": 2,
+        "expected_shortest_len": 128,
+        "verified_shorter_matches": true,
+        "verified_witness_diverges": true,
+        "seq_state_at_2powt": 1,
+        "fused_state_at_2powt": 0,
+        "bfs_confirmed_shortest_len": null
+      },
+      {
+        "t": 8,
+        "num_stages": 17,
+        "num_states": 2,
+        "expected_shortest_len": 256,
+        "verified_shorter_matches": true,
+        "verified_witness_diverges": true,
+        "seq_state_at_2powt": 1,
+        "fused_state_at_2powt": 0,
+        "bfs_confirmed_shortest_len": null
+      }
+    ],
+    "flink_retraction_suite": {
+      "total_benchmarks": 14,
+      "sound_certified": 12,
+      "sound_expected": 12,
+      "broken_rejected": 2,
+      "broken_expected": 2,
+      "all_expected_matched": true,
+      "results": [
+        {
+          "name": "flink_sum",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_count",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_mean",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_sum_sq",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_variance",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_max_multiset",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_min_multiset",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_count_distinct",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_top_k",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_sliding_fifo_max",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "flink_sliding_lifo_min",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "dred_reltag_overflow",
+          "expected_certified": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "name": "broken_naive_max",
+          "expected_certified": false,
+          "certified": false,
+          "verdict": "REJECTED_LOSSY_SUMMARY_BUG2"
+        },
+        {
+          "name": "broken_float64_sum",
+          "expected_certified": false,
+          "certified": false,
+          "verdict": "REJECTED_FLOAT_CANCELLATION"
+        }
+      ]
+    },
+    "rw_exploration_sweep": {
+      "seed": 20261217,
+      "sweep_m": [
+        {
+          "m_vars": 2,
+          "fixed_walk_len": 2,
+          "fixed_walk_false_pass_rate": 1.0,
+          "geometric_mean_l": 2,
+          "geometric_detection_rate": 0.402,
+          "min_samples_eps_0_1": 40,
+          "worst_case_budget_certified": true,
+          "sub_half_depth_zero_run_rejected": true
+        },
+        {
+          "m_vars": 4,
+          "fixed_walk_len": 2,
+          "fixed_walk_false_pass_rate": 1.0,
+          "geometric_mean_l": 4,
+          "geometric_detection_rate": 0.438,
+          "min_samples_eps_0_1": 320,
+          "worst_case_budget_certified": true,
+          "sub_half_depth_zero_run_rejected": true
+        },
+        {
+          "m_vars": 8,
+          "fixed_walk_len": 4,
+          "fixed_walk_false_pass_rate": 1.0,
+          "geometric_mean_l": 8,
+          "geometric_detection_rate": 0.502,
+          "min_samples_eps_0_1": 1920,
+          "worst_case_budget_certified": true,
+          "sub_half_depth_zero_run_rejected": true
+        },
+        {
+          "m_vars": 12,
+          "fixed_walk_len": 6,
+          "fixed_walk_false_pass_rate": 1.0,
+          "geometric_mean_l": 12,
+          "geometric_detection_rate": 0.49,
+          "min_samples_eps_0_1": 5163,
+          "worst_case_budget_certified": true,
+          "sub_half_depth_zero_run_rejected": true
+        },
+        {
+          "m_vars": 16,
+          "fixed_walk_len": 8,
+          "fixed_walk_false_pass_rate": 1.0,
+          "geometric_mean_l": 16,
+          "geometric_detection_rate": 0.46,
+          "min_samples_eps_0_1": 10240,
+          "worst_case_budget_certified": true,
+          "sub_half_depth_zero_run_rejected": true
+        }
+      ]
+    }
+  },
+  "cohort_b": {
+    "all_passed": true,
+    "elapsed_ms": 1381.47,
+    "native_info": {
+      "available": true,
+      "abi_version": "1.0.0",
+      "avx512f_supported": true,
+      "dll_name": "fusecert_avx512.dll"
+    },
+    "channel1_dred_egglog": {
+      "available": true,
+      "repo": "dred-egglog",
+      "readonly_zero_writes_verified": true,
+      "type_widths_ok": true,
+      "parsed_type_bits": {
+        "RawID": 32,
+        "ClassID": 32,
+        "OpID": 16,
+        "RelID": 16,
+        "LatID": 8
+      },
+      "packed_keys_certified": 6,
+      "packed_keys_total": 6,
+      "packed_keys": [
+        {
+          "func": "packTermAttrKey",
+          "found_in_source": true,
+          "certified": true,
+          "verdict": "CERTIFIED_DISJOINT_BIJECTION",
+          "used_bits": 40,
+          "word_bits": 64
+        },
+        {
+          "func": "packTermLatKey",
+          "found_in_source": true,
+          "certified": true,
+          "verdict": "CERTIFIED_DISJOINT_BIJECTION",
+          "used_bits": 40,
+          "word_bits": 64
+        },
+        {
+          "func": "makeRelTagKey",
+          "found_in_source": true,
+          "certified": true,
+          "verdict": "CERTIFIED_DISJOINT_BIJECTION",
+          "used_bits": 24,
+          "word_bits": 32
+        },
+        {
+          "func": "packRelColKey",
+          "found_in_source": true,
+          "certified": true,
+          "verdict": "CERTIFIED_DISJOINT_BIJECTION",
+          "used_bits": 56,
+          "word_bits": 64
+        },
+        {
+          "func": "packOpClassKey",
+          "found_in_source": true,
+          "certified": true,
+          "verdict": "CERTIFIED_DISJOINT_BIJECTION",
+          "used_bits": 48,
+          "word_bits": 64
+        },
+        {
+          "func": "packAttrValKey",
+          "found_in_source": true,
+          "certified": true,
+          "verdict": "CERTIFIED_DISJOINT_BIJECTION",
+          "used_bits": 40,
+          "word_bits": 64
+        }
+      ],
+      "retractable_summaries_certified": 3,
+      "retractable_summaries_total": 3,
+      "retractable_summaries": [
+        {
+          "struct": "relTagEntry",
+          "found_in_source": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "struct": "attrValSet",
+          "found_in_source": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        },
+        {
+          "struct": "baseLatSet",
+          "found_in_source": true,
+          "certified": true,
+          "verdict": "CERTIFIED_RETRACTABLE_FOLD"
+        }
+      ],
+      "synthetic_bug3_u32_relid_rejected": true,
+      "synthetic_bug3_verdict": "REJECTED_DOMAIN_OVERFLOW_COLLISION",
+      "synthetic_bug3_witness": {
+        "field": "rel",
+        "domain_bits": 32,
+        "slot_width": 16,
+        "val1": 4026466304,
+        "val2": 268435456
+      },
+      "all_passed": true
+    },
+    "channel1_mathabstract": {
+      "available": true,
+      "repo": "MathAbstract",
+      "readonly_zero_writes_verified": true,
+      "eclass_id_type": "u32",
+      "eclass_id_certified": true,
+      "dual_const_partner_total_arms": 106,
+      "dual_const_partner_exact_2cycles": 104,
+      "dual_const_partner_alias_canonicalizing_count": 2,
+      "dual_const_partner_alias_canonicalizing": [
+        {
+          "alias": "HasCompl.compl",
+          "partner": "HNot.hnot",
+          "canonical": "Compl.compl"
+        },
+        {
+          "alias": "Heyting.himp",
+          "partner": "SDiff.sdiff",
+          "canonical": "HImp.himp"
+        }
+      ],
+      "dual_const_partner_broken_arms": [],
+      "klein4_r0_found_in_source": true,
+      "klein4_r0_fc1_certified": true,
+      "klein4_r0_fc1_verdict": "CERTIFIED_STAGE_SWAP_BISIM",
+      "all_passed": true
+    },
+    "benchmarks": [
+      {
+        "workload": "FC1_disjoint_traversal_fusion",
+        "n_elements": 200000,
+        "n_reps": 25,
+        "drift_count": 0,
+        "fused_median_us": 132.8,
+        "seq_median_us": 245.2,
+        "python_median_us": 16898.9,
+        "fused_melems_per_s": 1506.02,
+        "fused_vs_seq_ci": {
+          "speedup_median": 1.846,
+          "ci95_low": 1.816,
+          "ci95_high": 2.121,
+          "n_boot": 5000
+        },
+        "fused_vs_python_speedup": 127.25
+      },
+      {
+        "workload": "FC2_retractable_group_fold",
+        "n_elements": 200000,
+        "n_reps": 25,
+        "drift_count": 0,
+        "avx512_median_us": 42.0,
+        "scalar_median_us": 727.3,
+        "python_median_us": 22521.9,
+        "avx512_melems_per_s": 4761.9,
+        "avx512_vs_scalar_ci": {
+          "speedup_median": 17.317,
+          "ci95_low": 17.029,
+          "ci95_high": 18.236,
+          "n_boot": 5000
+        },
+        "avx512_vs_python_speedup": 536.24
+      },
+      {
+        "workload": "FC3_adt64_packRelColKey_pack_unpack",
+        "n_elements": 200000,
+        "n_reps": 25,
+        "drift_count": 0,
+        "avx512_median_us": 65.4,
+        "scalar_median_us": 252.8,
+        "python_median_us": 58718.7,
+        "avx512_melems_per_s": 3058.1,
+        "avx512_vs_scalar_ci": {
+          "speedup_median": 3.865,
+          "ci95_low": 3.017,
+          "ci95_high": 4.436,
+          "n_boot": 5000
+        },
+        "avx512_vs_python_speedup": 897.84
+      },
+      {
+        "workload": "FC4_rw_batch_law_checker",
+        "n_elements": 100000,
+        "m_vars": 4,
+        "n_reps": 25,
+        "total_law_checks_per_call": 1300000,
+        "drift_count": 0,
+        "avx512_median_us": 144.9,
+        "scalar_median_us": 421.9,
+        "python_median_us": 99547.3,
+        "avx512_melems_per_s": 690.13,
+        "avx512_vs_scalar_ci": {
+          "speedup_median": 2.912,
+          "ci95_low": 2.807,
+          "ci95_high": 3.017,
+          "n_boot": 5000
+        },
+        "avx512_vs_python_speedup": 687.01
+      }
+    ]
+  },
+  "cohort_c": {
+    "all_passed": true,
+    "attacks_blocked": 12,
+    "attacks_total": 12,
+    "attacks": [
+      {
+        "attack_id": "ATK-01",
+        "description": "Gibbons-Oliveira self-commuting stage naive fusion (BUG1a)",
+        "blocked": true,
+        "exception": "FusionUnsafeError",
+        "message": "FC1 fusion unsafe for 'atk01_go': shortest counterexample length 2 from s0=0, inputs=[1, 1]"
+      },
+      {
+        "attack_id": "ATK-02",
+        "description": "Pairwise-fusing 4-state idempotent triple joint fusion (BUG1b)",
+        "blocked": true,
+        "exception": "FusionUnsafeError",
+        "message": "FC1 fusion unsafe for 'bug1b_triple4': shortest counterexample length 2 from s0=0, inputs=[0, 0]"
+      },
+      {
+        "attack_id": "ATK-03",
+        "description": "(2t+1)-stage length-2^t=8 counterexample evading depth-7 tester",
+        "blocked": true,
+        "exception": "FusionUnsafeError",
+        "message": "FC1 fusion unsafe for 'exp_2pow3_pipeline': shortest counterexample length 8 from s0=0, inputs=[1, 1, 1, 1, 1, 1, 1, 1]"
+      },
+      {
+        "attack_id": "ATK-04",
+        "description": "Naive max-only summary retraction info loss (BUG2)",
+        "blocked": true,
+        "exception": "RetractionUnsoundError",
+        "message": "FC2 rejected 'atk04_naive_max': lossy summary lacks inverse/multiplicity (BUG2 witness: {0,2} vs {1,2} collapse before retracting 2)"
+      },
+      {
+        "attack_id": "ATK-05",
+        "description": "Absent element / relTagEntry count==0 underflow",
+        "blocked": true,
+        "exception": "RetractionUnsoundError",
+        "message": "FC2 relTagEntry count=0 / absent-element underflow on del(7)"
+      },
+      {
+        "attack_id": "ATK-06",
+        "description": "Float64 catastrophic cancellation in group fold",
+        "blocked": true,
+        "exception": "RetractionUnsoundError",
+        "message": "FC2 rejected 'atk06_float_sum': non-exact floating-point fold suffers catastrophic cancellation (1e+16 + 1.0 - 1e+16 = 0.0 != 1.0)"
+      },
+      {
+        "attack_id": "ATK-07",
+        "description": "Overlapping ADT bitfield masks [0..15] vs [8..23]",
+        "blocked": true,
+        "exception": "LayoutCollisionError",
+        "message": "FC3 rejected 'atk07_overlap': overlapping fields 'a' & 'b' (overlap=0xff00)"
+      },
+      {
+        "attack_id": "ATK-08",
+        "description": "Widening dred-egglog RelID to unconstrained u32 (BUG3)",
+        "blocked": true,
+        "exception": "LayoutCollisionError",
+        "message": "FC3 rejected 'dred_packRelColKey_rel32b': field 'rel' domain (32b) exceeds slot width (16b); collision witness={'field': 'rel', 'domain_bits': 32, 'slot_width': 16, 'val1': 4290707"
+      },
+      {
+        "attack_id": "ATK-09",
+        "description": "Chained layout rewrite truncating step-1 domain bound",
+        "blocked": true,
+        "exception": "LayoutCollisionError",
+        "message": "FC3 chain 'atk09_chain' step 0 breaks domain bound on 'rel': needs 16b, dst has 12b"
+      },
+      {
+        "attack_id": "ATK-10",
+        "description": "Depth-1 local-pass / depth-2 hidden-parity RW bomb (BUG4)",
+        "blocked": true,
+        "exception": "RWViolationError",
+        "message": "FC4 Non-Interference violation on 'bug4_depth2_parity_bomb': write(1, 1) altered read(0)"
+      },
+      {
+        "attack_id": "ATK-11",
+        "description": "Fixed-length / sublinear worst-case RW exploration budget",
+        "blocked": true,
+        "exception": "RWViolationError",
+        "message": "FC4 rejected fixed-length write exploration: vulnerable to distance-1/2 parity-gated interfaces (arXiv:2611.11899)"
+      },
+      {
+        "attack_id": "ATK-12",
+        "description": "Z3 unknown/rlimit + unknown schema key + 1-bit SHA-256 tamper",
+        "blocked": true,
+        "exception": "CertificateIntegrityError",
+        "message": "SHA-256 mismatch on golden_vectors.json: expected 4cf8478409b6b8d19e40a6bfe48bd86b3731b7f4e51a4c2160eab2561c65b02a, got 4fd7a6322cd0f5be99bde0f167de6c80f4056db8c4b497468ec52e1072be"
+      }
+    ]
+  }
+}
