@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-cpu-formal:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      PYTHONUTF8: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS.txt
+        run: |
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Setup Lean 4.37.0 (elan)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Setup uv & Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+
+      - name: Build Portable Native C++20 Library (Zero-FMA)
+        run: |
+          mkdir -p artifacts/build
+          g++ -O2 -std=c++20 -ffp-contract=off -march=native -shared -fPIC -Icsrc csrc/fusecert_avx512.cpp -o artifacts/build/libfusecert_avx512.so
+
+      - name: Sequential Lean 4.37.0 Build, Axiom Gate, Neg Controls & Golden Diff
+        run: |
+          lake -d lean build
+          lake -d lean env lean -D warningAsError=true -D warn.sorry=true -D linter.unusedSimpArgs=true -D linter.unusedVariables=true lean/VerifyAxioms.lean
+          count=0
+          for f in lean/neg/neg_*.lean; do
+            count=$((count + 1))
+            echo "Checking negative control: $f"
+            if lake -d lean env lean "$f" >/dev/null 2>&1; then
+              echo "ERROR: Negative control unexpectedly passed: $f"
+              exit 1
+            fi
+          done
+          test "$count" -eq 10
+          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
+          git diff --exit-code artifacts/golden_vectors.json artifacts/golden_vectors.json.sha256
+
+      - name: Verify Z3, 3-Way Golden Parity, Channel-1 Fallback, Pytest, Ruff & Ty
+        run: |
+          uv sync --locked --extra dev
+          uv run --no-sync python proofs/symbolic/verify_fusecert_z3.py
+          uv run --no-sync fusecert verify-golden
+          uv run --no-sync pytest -v
+          uv run --no-sync ruff check
+          uv run --no-sync ty check
+
+  verify-paper-pdf:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Tectonic
+        uses: taiki-e/install-action@v2
+        with:
+          tool: tectonic
+
+      - name: Compile Technical Report PDF (CC-BY-4.0)
+        run: |
+          tectonic -X compile paper/main.tex
+          test -s paper/main.pdf

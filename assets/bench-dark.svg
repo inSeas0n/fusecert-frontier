@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 986" width="900" height="986" role="img" aria-labelledby="fc-bench-d-t fc-bench-d-d">
+  <title id="fc-bench-d-t">FuseCert v1.0.0 Sealed CPU Benchmarks and Formal Cohort Suites</title>
+  <desc id="fc-bench-d-d">Panel A shows Zen 5 AVX-512F throughput and speedups across FC1 through FC4 with zero drift. Panel B shows exact exponential 2^t counterexample scaling across 3 to 17 stages and the 256-stage Gibbons-Oliveira sweep. Panel C compares fixed-length walk 100 percent false-pass rates against geometric walk detection across m=2 to 16 variables.</desc>
+  <defs>
+    <linearGradient id="fc-bd-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+    <clipPath id="fc-bd-clip">
+      <rect x="8" y="8" width="884" height="970" rx="20"/>
+    </clipPath>
+    <radialGradient id="fc-bd-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.14"/>
+      <stop offset="65%" stop-color="#4285F4" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="884" height="970" rx="20" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+  <g clip-path="url(#fc-bd-clip)">
+    <rect x="8" y="8" width="884" height="970" fill="url(#fc-bd-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#fc-bd-crown)"/>
+  </g>
+  <g transform="translate(40,40)">
+    <path d="M 0 -7.5 A 7.5 7.5 0 0 1 7.5 0" fill="none" stroke="#4285F4" stroke-width="3.1"/>
+    <path d="M 7.5 0 A 7.5 7.5 0 0 1 0 7.5" fill="none" stroke="#EA4335" stroke-width="3.1"/>
+    <path d="M 0 7.5 A 7.5 7.5 0 0 1 -7.5 0" fill="none" stroke="#FBBC04" stroke-width="3.1"/>
+    <path d="M -7.5 0 A 7.5 7.5 0 0 1 0 -7.5" fill="none" stroke="#34A853" stroke-width="3.1"/>
+    <circle cx="0" cy="0" r="3.5" fill="#0D1117"/>
+  </g>
+  <text x="58" y="45" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="0.5" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">FUSECERT v1.0.0 · SEALED COHORT A/B/C BENCHMARKS (0 B GPU)</text>
+  <text x="32" y="80" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="23" font-weight="800" fill="#F0F2F5">Zen 5 AVX-512F Kernels, 2<tspan dy="-6" font-size="16">t</tspan><tspan dy="6"> Scaling &amp; RW Exploration</tspan></text>
+  <text x="868" y="78" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#C2C9D6">Ryzen 7 9800X3D · 0 Drift</text>
+
+  <!-- Panel A: Cohort B Zen 5 AVX-512F Kernels -->
+  <rect x="28" y="102" width="844" height="234" rx="16" fill="#161B22" stroke="#245E46" stroke-width="1.2"/>
+  <text x="46" y="132" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="17" font-weight="800" fill="#6FE8B0">Panel A · Zen 5 AVX-512F Throughput (Top: Fast Path · Bottom: Scalar/Seq · 0 Drift)</text>
+  <text x="46" y="158" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">Kernel Workload</text>
+  <text x="296" y="158" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">Scale: 0 to 5,000 M elems/s</text>
+  <text x="720" y="158" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">Fast / Base</text>
+  <text x="854" y="158" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">vs Base (Py)</text>
+  <line x1="46" y1="168" x2="854" y2="168" stroke="#30363D" stroke-width="1"/>
+
+  <text x="46" y="200" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5">FC2 Retractable Fold</text>
+  <rect x="296" y="182" width="260" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="0.9"/>
+  <rect x="296" y="182" width="248" height="12" rx="4" fill="#34A853"/>
+  <rect x="296" y="194" width="14" height="12" rx="4" fill="#525D73"/>
+  <text x="720" y="200" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">42.0 / 727.3 µs</text>
+  <text x="854" y="200" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#6FE8B0" style="font-variant-numeric:tabular-nums">17.32× (536×)</text>
+
+  <text x="46" y="238" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5">FC3 ADT64 packRelCol</text>
+  <rect x="296" y="220" width="260" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="0.9"/>
+  <rect x="296" y="220" width="159" height="12" rx="4" fill="#4285F4"/>
+  <rect x="296" y="232" width="41" height="12" rx="4" fill="#525D73"/>
+  <text x="720" y="238" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">65.4 / 252.8 µs</text>
+  <text x="854" y="238" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">3.87× (898×)</text>
+
+  <text x="46" y="276" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5">FC1 Disjoint Fusion</text>
+  <rect x="296" y="258" width="260" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="0.9"/>
+  <rect x="296" y="258" width="78" height="12" rx="4" fill="#9D7CFF"/>
+  <rect x="296" y="270" width="42" height="12" rx="4" fill="#525D73"/>
+  <text x="720" y="276" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">132.8 / 245.2 µs</text>
+  <text x="854" y="276" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#C49BFF" style="font-variant-numeric:tabular-nums">1.85× (127×)</text>
+
+  <text x="46" y="314" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5">FC4 RW Law Checker</text>
+  <rect x="296" y="296" width="260" height="24" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="0.9"/>
+  <rect x="296" y="296" width="36" height="12" rx="4" fill="#FBBC04"/>
+  <rect x="296" y="308" width="12" height="12" rx="4" fill="#525D73"/>
+  <text x="720" y="314" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">144.9 / 421.9 µs</text>
+  <text x="854" y="314" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="800" fill="#FFD166" style="font-variant-numeric:tabular-nums">2.91× (687×)</text>
+
+  <!-- Panel B: Cohort A Exponential 2^t Scaling & Gibbons-Oliveira -->
+  <rect x="28" y="352" width="844" height="206" rx="16" fill="#161B22" stroke="#2E4E80" stroke-width="1.2"/>
+  <text x="46" y="382" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="17" font-weight="800" fill="#8EBCFF">Panel B · FC1 Exponential 2<tspan dy="-4" font-size="13">t</tspan><tspan dy="4"> Shortest Counterexample Scaling (2t+1 Stages)</tspan></text>
+  <text x="854" y="382" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">t = 1..8 · 2 States</text>
+  <line x1="46" y1="394" x2="854" y2="394" stroke="#30363D" stroke-width="1"/>
+
+  <rect x="46" y="408" width="90" height="82" rx="10" fill="#0D1117" stroke="#2E4E80" stroke-width="1"/>
+  <text x="91" y="431" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">3 stages</text>
+  <text x="91" y="458" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="800" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">2</text>
+  <text x="91" y="480" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#6FE8B0">BFS</text>
+
+  <rect x="148" y="408" width="90" height="82" rx="10" fill="#0D1117" stroke="#2E4E80" stroke-width="1"/>
+  <text x="193" y="431" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">5 stages</text>
+  <text x="193" y="458" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="800" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">4</text>
+  <text x="193" y="480" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#6FE8B0">BFS</text>
+
+  <rect x="250" y="408" width="90" height="82" rx="10" fill="#0D1117" stroke="#2E4E80" stroke-width="1"/>
+  <text x="295" y="431" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">7 stages</text>
+  <text x="295" y="458" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="800" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">8</text>
+  <text x="295" y="480" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#6FE8B0">BFS</text>
+
+  <rect x="352" y="408" width="90" height="82" rx="10" fill="#0D1117" stroke="#2E4E80" stroke-width="1"/>
+  <text x="397" y="431" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">9 stages</text>
+  <text x="397" y="458" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="800" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">16</text>
+  <text x="397" y="480" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#B5C0D2">t = 4</text>
+
+  <rect x="454" y="408" width="90" height="82" rx="10" fill="#0D1117" stroke="#2E4E80" stroke-width="1"/>
+  <text x="499" y="431" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">11 stages</text>
+  <text x="499" y="458" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="800" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">32</text>
+  <text x="499" y="480" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#B5C0D2">t = 5</text>
+
+  <rect x="556" y="408" width="90" height="82" rx="10" fill="#0D1117" stroke="#2E4E80" stroke-width="1"/>
+  <text x="601" y="431" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">13 stages</text>
+  <text x="601" y="458" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="800" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">64</text>
+  <text x="601" y="480" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#B5C0D2">t = 6</text>
+
+  <rect x="658" y="408" width="90" height="82" rx="10" fill="#0D1117" stroke="#2E4E80" stroke-width="1"/>
+  <text x="703" y="431" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">15 stages</text>
+  <text x="703" y="458" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="800" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">128</text>
+  <text x="703" y="480" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#B5C0D2">t = 7</text>
+
+  <rect x="760" y="408" width="94" height="82" rx="10" fill="#1B2E4B" stroke="#4285F4" stroke-width="1.2"/>
+  <text x="807" y="431" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#8EBCFF">17 stages</text>
+  <text x="807" y="458" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="800" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">256</text>
+  <text x="807" y="480" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#8EBCFF">t = 8</text>
+
+  <rect x="46" y="504" width="808" height="40" rx="10" fill="#0D1117" stroke="#2E4E80" stroke-width="1"/>
+  <text x="64" y="529" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">Gibbons-Oliveira 256-Stage Sweep: 156/256 fail (code 120, len 2) · Sharp 3-state UNSAT vs 4-state BUG1b</text>
+
+  <!-- Panel C: Cohort A FC4 RW Exploration Sweep -->
+  <rect x="28" y="574" width="844" height="276" rx="16" fill="#161B22" stroke="#424087" stroke-width="1.2"/>
+  <text x="46" y="604" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="17" font-weight="800" fill="#BCB9FF">Panel C · FC4 RW Exploration Sweep (Fixed Walk 100% False-Pass vs Geometric Walk)</text>
+  <text x="46" y="630" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">Variables</text>
+  <text x="236" y="630" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">Geometric Detection (0% to 100%)</text>
+  <text x="698" y="630" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">Fixed / Geom</text>
+  <text x="854" y="630" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C2C9D6">Min Samples</text>
+  <line x1="46" y1="640" x2="854" y2="640" stroke="#30363D" stroke-width="1"/>
+
+  <text x="46" y="670" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">m = 2 vars</text>
+  <rect x="236" y="654" width="260" height="22" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="0.9"/>
+  <rect x="236" y="654" width="105" height="22" rx="6" fill="#4285F4"/>
+  <text x="698" y="670" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">0.0% / 40.2%</text>
+  <text x="854" y="670" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#BCB9FF" style="font-variant-numeric:tabular-nums">40 (ε=0.1)</text>
+
+  <text x="46" y="704" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">m = 4 vars</text>
+  <rect x="236" y="688" width="260" height="22" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="0.9"/>
+  <rect x="236" y="688" width="114" height="22" rx="6" fill="#4285F4"/>
+  <text x="698" y="704" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">0.0% / 43.8%</text>
+  <text x="854" y="704" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#BCB9FF" style="font-variant-numeric:tabular-nums">320 (ε=0.1)</text>
+
+  <text x="46" y="738" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">m = 8 vars</text>
+  <rect x="236" y="722" width="260" height="22" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="0.9"/>
+  <rect x="236" y="722" width="131" height="22" rx="6" fill="#34A853"/>
+  <text x="698" y="738" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">0.0% / 50.2%</text>
+  <text x="854" y="738" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#6FE8B0" style="font-variant-numeric:tabular-nums">1,920 (ε=0.1)</text>
+
+  <text x="46" y="772" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">m = 12 vars</text>
+  <rect x="236" y="756" width="260" height="22" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="0.9"/>
+  <rect x="236" y="756" width="127" height="22" rx="6" fill="#9D7CFF"/>
+  <text x="698" y="772" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">0.0% / 49.0%</text>
+  <text x="854" y="772" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#C49BFF" style="font-variant-numeric:tabular-nums">5,163 (ε=0.1)</text>
+
+  <text x="46" y="806" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">m = 16 vars</text>
+  <rect x="236" y="790" width="260" height="22" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="0.9"/>
+  <rect x="236" y="790" width="120" height="22" rx="6" fill="#4285F4"/>
+  <text x="698" y="806" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#F0F2F5" style="font-variant-numeric:tabular-nums">0.0% / 46.0%</text>
+  <text x="854" y="806" text-anchor="end" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#8EBCFF" style="font-variant-numeric:tabular-nums">10,240 (ε=0.1)</text>
+
+  <text x="46" y="836" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6">Fixed-length walk suffers 100% false-pass on parity-gated interfaces; sub-m/2 depth rejected fail-closed</text>
+
+  <!-- Bottom 3 Verification Summary Cards -->
+  <g transform="translate(28,864)">
+    <rect x="0" y="0" width="270" height="98" rx="14" fill="#161B22" stroke="#424087" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#9D7CFF"/>
+    <text x="16" y="38" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="19" font-weight="800" fill="#BCB9FF" style="font-variant-numeric:tabular-nums">14/14 Flink Folds</text>
+    <text x="16" y="62" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#F0F2F5">12 Certified · 2 Rejected</text>
+    <text x="16" y="84" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6">BUG2 max &amp; f64 blocked</text>
+  </g>
+  <g transform="translate(315,864)">
+    <rect x="0" y="0" width="270" height="98" rx="14" fill="#161B22" stroke="#245E46" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#34A853"/>
+    <text x="16" y="38" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="19" font-weight="800" fill="#6FE8B0" style="font-variant-numeric:tabular-nums">12/12 Red-Team</text>
+    <text x="16" y="62" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#F0F2F5">ATK-01..12 Fail-Closed</text>
+    <text x="16" y="84" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6">BUG1a–BUG4 + SHA-256</text>
+  </g>
+  <g transform="translate(602,864)">
+    <rect x="0" y="0" width="270" height="98" rx="14" fill="#161B22" stroke="#2E4E80" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#4285F4"/>
+    <text x="16" y="38" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="19" font-weight="800" fill="#8EBCFF">Read-Only Channel-1</text>
+    <text x="16" y="62" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#F0F2F5">dred-egglog &amp; MathAbstract</text>
+    <text x="16" y="84" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6">6/6 keys · 106 arms · 0 writes</text>
+  </g>
+</svg>

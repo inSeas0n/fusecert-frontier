@@ -18,3 +18,13 @@ artifacts/build/*.pdb
 artifacts/build/*.ilk
 out/
 *.tmp
+
+# Compiled LaTeX manuscript binaries & intermediates (track paper/assets/*.pdf)
+paper/*.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.xdv

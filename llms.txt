@@ -1,0 +1,15 @@
+# FuseCert (`inSeas0n/fusecert-frontier`, v1.0.0)
+> Proof-Carrying Certifier uniting exact product-automaton traversal fusion (`FC1`), relational retractable folds (`FC2`), composable disjoint ADT bit-layouts (`FC3`), and read-write record-quotient & exploration-floor certification (`FC4`) across Pure-`Init` Lean `4.37.0`, Z3 `5.5.0`, and zero-FMA `C++20/AVX-512` (`0 B` GPU). Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com); not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+## Core Entrypoints
+- [README.md](README.md): Overview, 4 laws (`FC1`–`FC4`), benchmarks, quickstart, and hybrid licenses (`MIT` / `CC0-1.0` / `CC-BY-4.0`).
+- [src/fusecert/shim.py](src/fusecert/shim.py) & [src/fusecert/cli.py](src/fusecert/cli.py): Fail-closed API and `fusecert` CLI (`info|verify-golden|audit-channel1|certify-fusion|certify-retract|certify-layout|certify-rw`).
+- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean), [lean/EmitGoldenVectors.lean](lean/EmitGoldenVectors.lean) & [lean/Challenge.lean](lean/Challenge.lean): Pure-`Init` Lean `4.37.0` (`106` declarations: `88` public, `32` `Challenge.lean`; `0` Mathlib/`sorryAx`/`native_decide`/`bv_decide`/`grind`; `5/5` kernels; `10/10` neg controls).
+- [csrc/fusecert_avx512.cpp](csrc/fusecert_avx512.cpp) & [proofs/symbolic/verify_fusecert_z3.py](proofs/symbolic/verify_fusecert_z3.py): Zero-dep `C++20/AVX-512` (`FC2` `17.32x`/`536x` Py, `FC3` `3.87x`/`898x`, `FC1` `1.85x`/`127x`, `FC4` `2.91x`/`687x`, `0` drift) and `11/11` Z3 (`0` `z3.unknown`).
+- [artifacts/phase1_report.json](artifacts/phase1_report.json) & [paper/main.tex](paper/main.tex): Sealed metrics (`21/21` parity, `156/256` Gibbons-Oliveira, sharp 3-state UNSAT vs 4-state `BUG1b`, `2^t` `t=1..8`, `14/14` Flink, `6/6` `dred-egglog` keys, `106` `MathAbstract` arms, `12/12` red-team blocked) and CC-BY-4.0 report.
+
+## Reproducible Verification (`0 B` GPU, `concurrency = 1`)
+- `sha256sum -c SHA256SUMS.txt`
+- `lake -d lean build && lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean`
+- `uv sync --locked --extra dev && uv run --no-sync python proofs/symbolic/verify_fusecert_z3.py`
+- `uv run --no-sync fusecert verify-golden && uv run --no-sync pytest -v && uv run --no-sync ruff check && uv run --no-sync ty check`

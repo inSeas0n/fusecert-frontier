@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 410" width="1100" height="410" role="img" aria-label="FuseCert v1.0.0 4-law FuseIR architecture, exponential 2^t counterexample scaling, and Zen 5 AVX-512F and RW benchmarks">
+  <defs>
+    <linearGradient id="fc-f1-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A73E8"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FABB05"/>
+      <stop offset="100%" stop-color="#00C86B"/>
+    </linearGradient>
+    <linearGradient id="fc-f1-area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A73E8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1A73E8" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="410" fill="#FFFFFF"/>
+
+  <!-- ================= PANEL A ================= -->
+  <rect x="8" y="8" width="358" height="394" rx="10" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.2"/>
+  <rect x="8" y="8" width="358" height="3.5" rx="2" fill="url(#fc-f1-top)"/>
+  <text x="20" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="16" font-weight="800" fill="#18202C">a</text>
+  <text x="38" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#18202C">4-Law FuseIR &amp; 3-Way Semantic Parity</text>
+
+  <rect x="22" y="48" width="330" height="34" rx="7" fill="#E8F0FE" stroke="#B4D0FA" stroke-width="1"/>
+  <text x="187" y="70" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#1557C9">FuseIR · Typed Automata, Folds, Layouts &amp; RW</text>
+
+  <!-- FC1 -->
+  <rect x="22" y="94" width="330" height="52" rx="7" fill="#FFFFFF" stroke="#B4D0FA" stroke-width="1.1"/>
+  <rect x="22" y="94" width="5" height="52" rx="2" fill="#1A73E8"/>
+  <text x="36" y="114" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#1557C9">FC1 · Stateful Traversal Fusion</text>
+  <text x="36" y="134" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#465366">Bisimulation &amp; 2mʳ−1 BFS · BUG1a / BUG1b</text>
+
+  <!-- FC2 -->
+  <rect x="22" y="154" width="330" height="52" rx="7" fill="#FFFFFF" stroke="#D5C8FF" stroke-width="1.1"/>
+  <rect x="22" y="154" width="5" height="52" rx="2" fill="#7C3AED"/>
+  <text x="36" y="174" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#6D28D9">FC2 · Retractable Incremental Folds</text>
+  <text x="36" y="194" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#465366">14/14 Flink · Group &amp; relTag · BUG2 max</text>
+
+  <!-- FC3 -->
+  <rect x="22" y="214" width="330" height="52" rx="7" fill="#FFFFFF" stroke="#A7E8C9" stroke-width="1.1"/>
+  <rect x="22" y="214" width="5" height="52" rx="2" fill="#0D9458"/>
+  <text x="36" y="234" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#0A7740">FC3 · Composable ADT64 Bit-Layouts</text>
+  <text x="36" y="254" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#465366">Disjoint bijections · 6/6 dred keys · BUG3</text>
+
+  <!-- FC4 -->
+  <rect x="22" y="274" width="330" height="52" rx="7" fill="#FFFFFF" stroke="#F8D69B" stroke-width="1.1"/>
+  <rect x="22" y="274" width="5" height="52" rx="2" fill="#D97706"/>
+  <text x="36" y="294" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" font-weight="800" fill="#B45309">FC4 · Read-Write Quotient &amp; Floor</text>
+  <text x="36" y="314" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#465366">Record laws &amp; geom walk · BUG4 parity</text>
+
+  <!-- Footer -->
+  <rect x="22" y="338" width="330" height="52" rx="8" fill="#18202C"/>
+  <text x="187" y="360" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#57E8A8">21 / 21 3-Way Parity · 0 Drift</text>
+  <text x="187" y="379" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="500" fill="#C7D2E2">Lean 4.37.0 (5/5 Kernels) ↔ Z3 5.5.0 ↔ AVX-512</text>
+
+  <!-- ================= PANEL B ================= -->
+  <rect x="378" y="8" width="352" height="394" rx="10" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.2"/>
+  <text x="390" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="16" font-weight="800" fill="#18202C">b</text>
+  <text x="408" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#18202C">FC1 Exponential 2<tspan dy="-4" font-size="10">t</tspan><tspan dy="4"> Counterexamples</tspan></text>
+  <text x="408" y="52" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#505D70">(2t+1)-stage 2-state pipelines · Evades depth-7 fuzz</text>
+
+  <!-- Plot area: x=428..714 (width 286), y=68..318 (height 250) -->
+  <!-- Y-scale: 0..270 -> y = 318 - val * (240 / 270) = 318 - val * 0.8889 -->
+  <rect x="428" y="68" width="286" height="250" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="428" y1="273.6" x2="714" y2="273.6" stroke="#EDF2F7" stroke-width="1"/>
+  <line x1="428" y1="229.1" x2="714" y2="229.1" stroke="#EDF2F7" stroke-width="1"/>
+  <line x1="428" y1="184.7" x2="714" y2="184.7" stroke="#EDF2F7" stroke-width="1"/>
+  <line x1="428" y1="140.2" x2="714" y2="140.2" stroke="#EDF2F7" stroke-width="1"/>
+  <line x1="428" y1="95.8" x2="714" y2="95.8" stroke="#EDF2F7" stroke-width="1"/>
+
+  <text x="422" y="322" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" fill="#505D70">0</text>
+  <text x="422" y="277" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" fill="#505D70">50</text>
+  <text x="422" y="233" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" fill="#505D70">100</text>
+  <text x="422" y="188" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" fill="#505D70">150</text>
+  <text x="422" y="144" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" fill="#505D70">200</text>
+  <text x="422" y="99" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" fill="#505D70">250</text>
+
+  <!-- X coords for t=1..8 (3..17 stages): x = 446, 482, 518, 554, 590, 626, 662, 698 -->
+  <!-- Y coords: 2->316.2, 4->314.4, 8->310.9, 16->303.8, 32->289.6, 64->261.1, 128->204.2, 256->90.4 -->
+  <polygon points="446,318 446,316.2 482,314.4 518,310.9 554,303.8 590,289.6 626,261.1 662,204.2 698,90.4 698,318" fill="url(#fc-f1-area)"/>
+  <polyline points="446,316.2 482,314.4 518,310.9 554,303.8 590,289.6 626,261.1 662,204.2 698,90.4" fill="none" stroke="#1A73E8" stroke-width="2.5"/>
+
+  <!-- Bounded depth-7 fuzz horizon (y = 318 - 7*0.8889 = 311.8) -->
+  <line x1="428" y1="311.8" x2="714" y2="311.8" stroke="#D93025" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="434" y="280" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#B3261E">Depth-7 fuzz misses t ≥ 3</text>
+  <line x1="490" y1="284" x2="490" y2="310" stroke="#D93025" stroke-width="0.9" stroke-dasharray="2,2"/>
+
+  <!-- Dots -->
+  <circle cx="446" cy="316.2" r="3.2" fill="#01AD57"/>
+  <circle cx="482" cy="314.4" r="3.2" fill="#01AD57"/>
+  <circle cx="518" cy="310.9" r="3.5" fill="#01AD57"/>
+  <circle cx="554" cy="303.8" r="3.5" fill="#1A73E8"/>
+  <circle cx="590" cy="289.6" r="3.5" fill="#1A73E8"/>
+  <circle cx="626" cy="261.1" r="3.8" fill="#1A73E8"/>
+  <circle cx="662" cy="204.2" r="4.0" fill="#1A73E8"/>
+  <circle cx="698" cy="90.4" r="4.5" fill="#1A73E8"/>
+
+  <!-- Value labels -->
+  <text x="617" y="255" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1557C9">64</text>
+  <text x="652" y="198" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#1557C9">128</text>
+  <text x="688" y="86" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#1557C9">256 (17 stg)</text>
+
+  <!-- Callout box inside plot top-left -->
+  <rect x="438" y="78" width="174" height="58" rx="6" fill="#F0F6FF" stroke="#B4D0FA" stroke-width="0.9"/>
+  <text x="446" y="96" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="800" fill="#1557C9">Gibbons-Oliveira Sweep</text>
+  <text x="446" y="112" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#18202C">156 / 256 stages fail (len 2)</text>
+  <text x="446" y="128" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#0A7740">3-state UNSAT vs 4-state BUG1b</text>
+
+  <!-- X-axis labels -->
+  <text x="446" y="336" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">3</text>
+  <text x="482" y="336" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">5</text>
+  <text x="518" y="336" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">7</text>
+  <text x="554" y="336" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">9</text>
+  <text x="590" y="336" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">11</text>
+  <text x="626" y="336" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">13</text>
+  <text x="662" y="336" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">15</text>
+  <text x="698" y="336" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">17</text>
+  <text x="572" y="354" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="600" fill="#505D70">Pipeline Stages (2t + 1, t = 1..8)</text>
+
+  <!-- Legend pill -->
+  <rect x="394" y="366" width="320" height="26" rx="6" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1"/>
+  <circle cx="410" cy="379" r="3.5" fill="#01AD57"/>
+  <text x="420" y="383" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#0A7740">Exact BFS (t=1..3)</text>
+  <circle cx="546" cy="379" r="3.5" fill="#1A73E8"/>
+  <text x="556" y="383" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1557C9">Verified Witness (t=4..8)</text>
+
+  <!-- ================= PANEL C ================= -->
+  <rect x="742" y="8" width="350" height="394" rx="10" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.2"/>
+  <text x="754" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="16" font-weight="800" fill="#18202C">c</text>
+  <text x="772" y="34" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#18202C">Zen 5 AVX-512F &amp; FC4 RW Sweep</text>
+
+  <!-- Sub-card C1: Zen 5 AVX-512F Speedups (vs Scalar/Seq) -->
+  <rect x="756" y="48" width="322" height="190" rx="8" fill="#FFFFFF" stroke="#A7E8C9" stroke-width="1"/>
+  <text x="768" y="68" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.8" font-weight="800" fill="#0A7740">Zen 5 AVX-512F Speedups (vs Base · 0 Drift)</text>
+
+  <text x="768" y="92" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">FC2 Group Fold</text>
+  <text x="1066" y="92" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="800" fill="#0A7740">17.32× (42.0 µs · 536× Py)</text>
+  <rect x="768" y="98" width="298" height="11" rx="4" fill="#EEF3FA"/>
+  <rect x="768" y="98" width="288" height="11" rx="4" fill="#01AD57"/>
+
+  <text x="768" y="128" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">FC3 ADT64 Pack</text>
+  <text x="1066" y="128" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="800" fill="#1557C9">3.87× (65.4 µs · 898× Py)</text>
+  <rect x="768" y="134" width="298" height="11" rx="4" fill="#EEF3FA"/>
+  <rect x="768" y="134" width="154" height="11" rx="4" fill="#1A73E8"/>
+
+  <text x="768" y="164" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">FC4 RW Batch</text>
+  <text x="1066" y="164" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="800" fill="#B45309">2.91× (144.9 µs · 687× Py)</text>
+  <rect x="768" y="170" width="298" height="11" rx="4" fill="#EEF3FA"/>
+  <rect x="768" y="170" width="116" height="11" rx="4" fill="#D97706"/>
+
+  <text x="768" y="200" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">FC1 Fused Pass</text>
+  <text x="1066" y="200" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="800" fill="#6D28D9">1.85× (132.8 µs · 127× Py)</text>
+  <rect x="768" y="206" width="298" height="11" rx="4" fill="#EEF3FA"/>
+  <rect x="768" y="206" width="76" height="11" rx="4" fill="#7C3AED"/>
+
+  <!-- Sub-card C2: FC4 RW Exploration & Channel-1 -->
+  <rect x="756" y="248" width="322" height="142" rx="8" fill="#FFFFFF" stroke="#D5C8FF" stroke-width="1"/>
+  <text x="768" y="268" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11.8" font-weight="800" fill="#6D28D9">FC4 RW Detection (m = 2..16 · Parity Bomb)</text>
+
+  <text x="768" y="292" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">Fixed Walk</text>
+  <text x="1066" y="292" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="800" fill="#B3261E">0.0% (100% False-Pass)</text>
+  <rect x="768" y="298" width="298" height="11" rx="4" fill="#FDECEB" stroke="#F5C2BE" stroke-width="0.7"/>
+  <rect x="768" y="298" width="4" height="11" rx="2" fill="#D93025"/>
+
+  <text x="768" y="328" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="700" fill="#18202C">Geometric Walk</text>
+  <text x="1066" y="328" text-anchor="end" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="11" font-weight="800" fill="#0A7740">40.2%–50.2% Detected</text>
+  <rect x="768" y="334" width="298" height="11" rx="4" fill="#EEF3FA"/>
+  <rect x="768" y="334" width="150" height="11" rx="4" fill="#01AD57"/>
+
+  <rect x="768" y="354" width="298" height="26" rx="6" fill="#F4F2FF" stroke="#D5C8FF" stroke-width="0.9"/>
+  <text x="917" y="371" text-anchor="middle" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#18202C">dred 6/6 keys · MathAbs 106 arms · 12/12 Blocked</text>
+</svg>

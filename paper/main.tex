@@ -1,0 +1,284 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\jdCategory{PROOF-CARRYING TRAVERSAL FUSION, RETRACTABLE FOLDS, ADT LAYOUTS \& RW INTERFACES}
+\jdVersion{v1.0.0}
+\jdDate{December 17, 2026}
+\jdRunningTitle{FuseCert: Proof-Carrying Traversal Fusion, Retractable Folds, ADT Layouts \& RW Certifier}
+\jdRepo{https://github.com/inSeas0n/fusecert-frontier}{github.com/inSeas0n/fusecert-frontier}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdVerify{106 Pure-Init Decls $\cdot$ 5/5 Kernels $\cdot$ 10/10 Neg}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{21/21 3-Way Parity $\cdot$ 17.32$\times$ Fold / 898$\times$ vs Py}
+\jdTitle{FuseCert: Proof-Carrying Stateful Traversal Fusion, Retractable Incremental Folds, Composable ADT Bit-Layouts, and Read-Write Interface Certification}
+
+\jdSummary{High-throughput compilers, incremental streaming engines, and memory-packed runtimes confront four structurally isomorphic local-versus-global soundness traps: assuming Kleisli self-commutation or pairwise fusion guarantees multi-stage stateful traversal fusion (\texttt{BUG1a}/\texttt{BUG1b}), retracting elements from non-invertible summaries such as naive \texttt{max} or bounded counters without relational invariants (\texttt{BUG2}), widening or composing algebraic data type (ADT) bit-packed layouts without proving disjointness and width preservation (\texttt{BUG3}), and trusting fixed-length random read-write walks that pass \texttt{100\%} locally on parity-gated interfaces at global distance $1/2$ (\texttt{BUG4}). Here we present \textbf{FuseCert} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying certifier uniting all four formal laws (\texttt{FC1}--\texttt{FC4}) inside a typed \texttt{FuseIR} locked by \textbf{21/21} bit-exact 3-way semantic-fidelity parity across \textbf{Pure-\texttt{Init} Lean~4.37.0}, \textbf{Z3~5.5.0 / Python}, and a zero-dependency zero-FMA \textbf{C++20/\texttt{AVX-512F}} native library. Across six Pure-\texttt{Init} Lean~4.37.0 modules (\texttt{0} Mathlib, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}, \texttt{0} \texttt{bv\_decide}, \texttt{0} \texttt{grind}), \textbf{106} theorem and lemma declarations (\textbf{88} audited public theorems, \textbf{32} \texttt{Challenge.lean} theorems) pass \textbf{5/5} independent paranoid and Palomar proof kernels alongside \textbf{10/10} failing negative controls and \textbf{11/11} \texttt{Z3} checks (\texttt{0} \texttt{z3.unknown}). Sealed CPU suites verify \textbf{156/256} failing Gibbons--Oliveira stages, sharp 3-state \texttt{UNSAT} versus 4-state \texttt{BUG1b}, exact $2^t$ shortest counterexamples ($t=1..8 \to 2..256$), \textbf{14/14} Flink folds, Zen~5 \texttt{AVX-512F} speedups up to \textbf{17.32$\times$} vs.\ scalar (\textbf{897.8$\times$} vs.\ Python, \texttt{0} drift), strictly read-only Channel-1 audits of \texttt{dred-egglog} (\textbf{6/6} keys, \textbf{3/3} folds) and \texttt{MathAbstract} (\textbf{106} arms), and \textbf{12/12} red-team attacks blocked fail-closed.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{assets/fig1_fusecert_hybrid.pdf}
+\jdcaptiontwo{FuseCert four-law architecture, exponential $2^t$ counterexample scaling, Zen~5 \texttt{AVX-512F} silicon speedups, and \texttt{FC4} read-write exploration.}{\textbf{a}, Unified typed \texttt{FuseIR} spanning stateful traversal fusion (\texttt{FC1}), relational retractable incremental folds (\texttt{FC2}), composable \texttt{ADT64} disjoint bit-layout bijections (\texttt{FC3}), and global read-write record-quotient and exploration-floor certification (\texttt{FC4}), locked by \textbf{21/21} bit-exact 3-way golden parity (\texttt{0} drift) across Pure-\texttt{Init} Lean~4.37.0 (\texttt{5/5} kernels), \texttt{Z3~5.5.0}/Python, and zero-FMA C++20/\texttt{AVX-512F}. \textbf{b}, Two 2-state stages generate $(2t{+}1)$-stage pipelines ($t{=}1..8$, $3..17$ stages) whose shortest fusion counterexample grows exponentially as $2^t$ (\texttt{2} to \texttt{256}; exact BFS for $t{=}1..3$, verified witness for $t{=}4..8$), strictly evading depth-7 bounded fuzzing for $t \ge 3$; inset highlights the \textbf{156/256} Gibbons--Oliveira refutation and sharp 3-state \texttt{UNSAT} versus 4-state \texttt{BUG1b} boundary. \textbf{c}, Quiescent Ryzen~7 9800X3D \texttt{AVX-512F} speedups across all four kernels (\texttt{FC2} \textbf{17.32$\times$}, \texttt{FC3} \textbf{3.87$\times$}, \texttt{FC4} \textbf{2.91$\times$}, \texttt{FC1} \textbf{1.85$\times$} vs.\ baseline; \texttt{127$\times$}--\texttt{898$\times$} vs.\ Python, \texttt{0} drift) paired with \texttt{FC4} parity-bomb detection (\texttt{0.0\%} fixed walk vs.\ \textbf{40.2\%--50.2\%} geometric walk across $m\in\{2,4,8,12,16\}$) and read-only Channel-1 audits.}
+\label{fig:hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Four Local-vs-Global Soundness Traps}
+\label{sec:intro}
+% ============================================================================
+
+Performance-critical compilers, streaming query engines, e-graph runtimes, and stateful storage layers routinely fuse passes, maintain incremental aggregates under deletions, pack multi-field algebraic data types (ADTs) into machine words, and validate mutable interfaces via randomized testing. Recent theoretical breakthroughs analyze each domain individually---deciding stateful traversal fusion~\cite{dong2026fusion}, synthesizing retractable folds via relational invariants (\texttt{Rewind})~\cite{wang2026rewind}, composing ADT bit-layout rewrites (\texttt{Isomer})~\cite{gyurgyik2026isomer}, and bounding random-edit exploration depth for read-write interfaces~\cite{guo2026rwexplore}---yet deploying heuristic checks across these boundaries exposes four severe local-versus-global failures:
+
+\begin{enumerate}
+  \item \textbf{\texttt{BUG1a}/\texttt{BUG1b} (Unsound Stateful Traversal Fusion):} Because the state monad is non-commutative, Gibbons--Oliveira fusion~\cite{gibbons2009essence} ($\mathrm{mapM}\,f \mathbin{>=>} \mathrm{mapM}\,g = \mathrm{mapM}\,(f \mathbin{>=>} g)$) fails even for self-commuting stages: \textbf{156 of 256} 2-state, 2-letter stages commute with themselves under Kleisli composition yet fail self-fusion (\texttt{BUG1a}, e.g., $f(s,x)=(s \oplus x,\,s)$ on $[\mathrm{true},\mathrm{false}]$). Worse, three idempotent stages over 4 states fuse in every pair yet fail jointly (\texttt{BUG1b}), and $(2t{+}1)$-stage 2-state pipelines admit shortest counterexamples of length $2^t$, defeating fixed-depth fuzzing~\cite{dong2026fusion}.
+  \item \textbf{\texttt{BUG2} (Lossy Retraction \& Counter/FP Corruption):} Retracting a stream element from a lossy summary such as running \texttt{max} is provably impossible: $[1, 5]$ and $[3, 5]$ share summary $5$ before deleting $5$, yet diverge ($1 \neq 3$) afterward~\cite{wang2026rewind}. Production runtimes also suffer count-zero underflow in bounded tag counters and catastrophic floating-point cancellation ($10^{16} + 1 - 10^{16} = 0$).
+  \item \textbf{\texttt{BUG3} (Silent ADT Bit-Layout Collision):} Bit-packing multi-field keys into \texttt{uint64\_t} words requires disjoint bit spans and strict width bounds~\cite{gyurgyik2026isomer}. Widening a 16-bit relation identifier \texttt{RelID} to \texttt{uint32\_t} inside a 56-bit \texttt{(RelID, col, classID)} layout silently truncates high bits and collides distinct keys (\texttt{0xBF000000} vs.\ \texttt{0x40000000} both packing to \texttt{0}).
+  \item \textbf{\texttt{BUG4} (Parity-Gated Read-Write Blind Spot):} A black-box stateful interface can pass \textbf{100\%} of local Read-After-Write checks along depth-1 or fixed-length random walks while failing globally at depth~2 on parity-gated transitions---remaining at global distance $1/2$ from every valid record~\cite{guo2026rwexplore}.
+\end{enumerate}
+
+\textbf{FuseCert} (\texttt{v1.0.0}) resolves all four traps inside one strictly CPU-only (\texttt{0~B} GPU) proof-carrying certifier. To eliminate formalization-to-silicon drift highlighted by semantic-fidelity analyses~\cite{hansen2026navier}, \texttt{FuseCert} locks a 6-module Pure-\texttt{Init} Lean~4.37.0 proof tower (\textbf{106} declarations, \textbf{5/5} proof kernels, \textbf{10/10} negative controls) to an independent \texttt{Z3~5.5.0}/Python engine (\textbf{11/11} checks) and a zero-dependency zero-FMA C++20/\texttt{AVX-512F} kernel library via \textbf{21/21} \texttt{SHA-256}-pinned golden vectors (\texttt{0} mismatches), while auditing live Constellation siblings \texttt{dred-egglog}~\cite{endres2026dred} and \texttt{MathAbstract}~\cite{endres2026mathabstract} strictly read-only (\texttt{0} writes).
+
+% ============================================================================
+\section{Pure-\texttt{Init} Lean~4.37.0 Tower \& Five-Kernel Palomar Audit}
+\label{sec:lean}
+% ============================================================================
+
+Every proof in \texttt{lean/FuseCert/} compiles directly against Lean~4.37.0 \texttt{Init}~\cite{demoura2021lean4} with \texttt{0} Mathlib imports, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}, \texttt{0} \texttt{Lean.ofReduceBool}, \texttt{0} \texttt{bv\_decide}, and \texttt{0} \texttt{grind}, keeping axioms strictly within \texttt{\{propext, Classical.choice, Quot.sound\}} (\texttt{0} \texttt{Classical.choice} on the constructive core). Across all six modules, \texttt{lean/} contains \textbf{106} theorem and lemma declarations: \textbf{88} public theorems audited via \texttt{lean/VerifyAxioms.lean} under \texttt{-D warningAsError=true -D warn.sorry=true} plus \textbf{18} private helper lemmas (\texttt{9} in \texttt{TraversalFusion.lean}, \texttt{9} in \texttt{ADTLayout.lean}), with \textbf{32} headline theorems additionally pinned via \texttt{\#guard\_msgs} in \texttt{lean/Challenge.lean}. Table~\ref{tab:lean_tower} summarizes the six modules.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\caption{Pure-\texttt{Init} Lean~4.37.0 Six-Module Formalization Tower (\texttt{lean/VerifyAxioms.lean}, \texttt{formalization.yaml}). All \texttt{106} declarations (\texttt{88} audited public + \texttt{18} private helpers, \texttt{32} \texttt{Challenge.lean} theorems) pass \texttt{5/5} independent kernels with \texttt{0} Mathlib and \texttt{0} \texttt{sorryAx}.}
+\label{tab:lean_tower}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccl@{}}
+\toprule
+\jdheadrow
+\textbf{Module (\texttt{lean/FuseCert/})} & \textbf{Law} & \textbf{Public} & \textbf{Total} & \textbf{Key Certified Invariants \& Refuted Failure Modes} \\
+\midrule
+\texttt{Core.lean} & Base & 11 & 11 & \texttt{mapM} nil/cons/append/length, Kleisli \texttt{kcomp} assoc/id, \texttt{seqRun}/\texttt{fusedRun} length, non-vacuity witness \\
+\texttt{TraversalFusion.lean} & \texttt{FC1} & 21 & 30 & Disjoint 2/3-stage fusion, general \texttt{StageSwapBisim}, \texttt{BUG1a} Gibbons--Oliveira, \texttt{BUG1b} 4-state triple, sharp 3-state theorem \\
+\texttt{RetractableFold.lean} & \texttt{FC2} & 15 & 15 & Relational invariant induction (\texttt{init'}/\texttt{add'}/\texttt{del'}/\texttt{out'}), group fold, bounded \texttt{relTagEntry}, \texttt{BUG2} naive \texttt{max} refutation \\
+\texttt{ADTLayout.lean} & \texttt{FC3} & 18 & 27 & Disjoint bitfield roundtrip \& injectivity, composable rewrite chains, \texttt{dred-egglog} key packers, \texttt{BUG3} \texttt{u32} \texttt{RelID} collision \\
+\texttt{ReadWriteCert.lean} & \texttt{FC4} & 12 & 12 & Record-quotient trace soundness (RAW, non-interference, idempotence, commute, overwrite), depth-$m/2$ wall, \texttt{BUG4} parity bomb \\
+\texttt{GoldenAndChallenge.lean} & All & 11 & 11 & Decidable layout/disjointness checkers, bundle fail-closed soundness, exact golden theorems (\texttt{21/21} 3-way parity) \\
+\midrule
+\textbf{Total Audited Tower} & \textbf{\texttt{FC1}--\texttt{FC4}} & \textbf{88} & \textbf{106} & \textbf{32 \texttt{Challenge.lean} pinned} $\cdot$ \textbf{10/10} failing \texttt{lean/neg/} controls (\texttt{rc$\neq$0}) $\cdot$ \textbf{5/5} kernels (\texttt{palomar\_ready=true}) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Core Formal Theorems Across \texttt{FC1}--\texttt{FC4}}
+
+\paragraph{\texttt{FC1}: Stateful Traversal Fusion \& Sharp 3-State Threshold.}
+A stateful stage $f : S \times A \to S \times B$ lifts across lists via $\mathrm{mapM}\,f : S \times A^* \to S \times B^*$, while single-element Kleisli composition $(f \mathbin{>=>} g)(s,x) = g(f(s,x))$ fuses stages per element. \texttt{TraversalFusion.lean} proves \texttt{bisim\_\allowbreak traversal\_\allowbreak fusion}: any stage-swap bisimulation (\texttt{StageSwapBisim}) implies global fusion safety over all list lengths, instantiating cleanly to unconditional 2-stage and 3-stage disjoint-state fusion (\texttt{disjoint\_\allowbreak state\_\allowbreak fusion}, \texttt{disjoint\_\allowbreak three\_\allowbreak stage\_\allowbreak fusion}). Conversely, constructive witnesses refute both heuristics from~\cite{dong2026fusion}:
+\begin{itemize}
+  \item \textbf{\texttt{BUG1a} (Gibbons--Oliveira Self-Commutation):} For $f(s,x) = (s \oplus x,\,s)$, \texttt{gibbons\_\allowbreak kleisli\_\allowbreak self\_\allowbreak commute} proves $f \mathbin{>=>} f = f \mathbin{>=>} f$ trivially, yet \texttt{bug1a\_\allowbreak gibbons\_\allowbreak not\_\allowbreak fusion\_\allowbreak safe} proves divergence on $[\mathrm{true},\mathrm{false}]$ from $s_0=\mathrm{true}$.
+  \item \textbf{\texttt{BUG1b} vs.\ Sharp 3-State Boundary:} On \texttt{Fin 4}, idempotent singleton stages $f_1=[1,1,3,3]$, $f_2=[0,0,0,3]$, $f_3=[2,1,2,3]$ fuse in all pairs (\texttt{t4\_\allowbreak pairwise\_\allowbreak all\_\allowbreak fuse}) yet fail jointly on length-2 lists (\texttt{bug1b\_\allowbreak triple4\_\allowbreak not\_\allowbreak global\_\allowbreak fusion3}). By contrast, \texttt{singleton\_\allowbreak 3state\_\allowbreak pairwise\_\allowbreak fusion\_\allowbreak implies\_\allowbreak joint\_\allowbreak fusion} proves that on \texttt{Fin 3}, pairwise fusion of idempotent singleton stages \emph{always} implies joint fusion.
+\end{itemize}
+
+\paragraph{\texttt{FC2}: Relational Retractable Incremental Folds.}
+Formalizing \texttt{Rewind}~\cite{wang2026rewind}, \texttt{RetractableFold.lean} proves \texttt{retract\_\allowbreak local\_\allowbreak implies\_\allowbreak global}: if an extended summary invariant $I(\sigma, L)$ holds on initialization and is preserved by single-element \texttt{add'} and legal \texttt{del'}, then any finite trace of insertions and deletions matches recomputation from scratch on the multiset $L$. Instantiations certify Abelian group folds (\texttt{sum}, \texttt{count}, \texttt{sum\_sq} via \texttt{groupFold\_\allowbreak global\_\allowbreak equivalence}) and bounded e-graph tag counters (\texttt{relTag\_\allowbreak global\_\allowbreak equivalence}), while \texttt{bug2\_\allowbreak no\_\allowbreak max\_\allowbreak only\_\allowbreak retractor} proves no function $d : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}$ can validly retract \texttt{max} without auxiliary state.
+
+\paragraph{\texttt{FC3}: Composable Disjoint \texttt{ADT64} Bit-Layout Bijections.}
+Modeling \texttt{Isomer}~\cite{gyurgyik2026isomer}, \texttt{ADTLayout.lean} proves that any layout of pairwise-disjoint bitfields $[o_i, o_i + w_i)$ satisfies exact round-trip decoding (\texttt{adt\_\allowbreak layout\_\allowbreak roundtrip}), injectivity (\texttt{adt\_\allowbreak layout\_\allowbreak injective}), and transitive rewrite-chain composition (\texttt{adt\_\allowbreak rewrite\_\allowbreak compose\_\allowbreak sound}). Concrete corollaries certify \texttt{dred-egglog}'s packed 64-bit keys (\texttt{dred\_\allowbreak packRelColKey\_\allowbreak roundtrip}, \texttt{dred\_\allowbreak packOpClassKey\_\allowbreak roundtrip}, \texttt{dred\_\allowbreak pack8x32Key\_\allowbreak roundtrip}, \texttt{dred\_\allowbreak packRelArity\_\allowbreak roundtrip}), while \texttt{bug3\_\allowbreak u32\_\allowbreak relid\_\allowbreak not\_\allowbreak injective} constructively exhibits the \texttt{0xBF000000} vs.\ \texttt{0x40000000} truncation collision.
+
+\paragraph{\texttt{FC4}: Global Read-Write Record Quotient \& Exploration Floor.}
+\texttt{ReadWriteCert.lean} proves \texttt{rw\_\allowbreak quotient\_\allowbreak trace\_\allowbreak sound}: any stateful interface carrying a record quotient map $\pi$ that commutes with reads and writes satisfies all five algebraic record laws---Read-After-Write, non-interference, visible idempotence, visible commutation, and visible overwrite---over arbitrary trace lengths. Exploration-floor theorems establish the depth-$m/2$ wall (\texttt{exploration\_\allowbreak depth\_\allowbreak half\_\allowbreak wall}) and sample-complexity monotonicity (\texttt{exploration\_\allowbreak sample\_\allowbreak floor\_\allowbreak monotone}), while \texttt{bug4\_\allowbreak passes\_\allowbreak all\_\allowbreak depth1\_\allowbreak from\_\allowbreak init} and \texttt{bug4\_\allowbreak no\_\allowbreak record\_\allowbreak quotient} constructively separate local depth-1 compliance from global record soundness.
+
+\paragraph{Multi-Kernel Paranoid \& Negative-Control Assurance.}
+All \texttt{106} declarations are pinned via \texttt{lean/\allowbreak Challenge.lean}, \texttt{formalization.yaml}, and \texttt{comparator.json} (\texttt{comparator\_\allowbreak hash} = \texttt{d2d784a7\allowbreak bb9bd1f4\allowbreak 3c2e933d\allowbreak 64981653\allowbreak 0affb9fe\allowbreak 05ded4c3\allowbreak 9434b537\allowbreak 92e5bfb6}) and pass \textbf{5/5} independent proof kernels (\texttt{con-leche}, \texttt{con-ron}, \texttt{lean-\allowbreak kernel-\allowbreak challenge}, \texttt{leanchecker-\allowbreak paranoid}, \texttt{nanoda\_\allowbreak bin}, \texttt{palomar\_\allowbreak ready=true}). All \textbf{10/10} adversarial negative controls (\texttt{lean/neg/\allowbreak neg\_01.lean}--\texttt{neg\_10.lean}) attempting to prove false self-fusion, pairwise-implies-joint on 4 states, naive \texttt{max} retraction, count underflow, overlapping bitfields, \texttt{u32} \texttt{RelID} injectivity, or depth-1 global RW soundness fail kernel elaboration (\texttt{rc$\neq$0}).
+
+% ============================================================================
+\section{Three-Way Semantic Fidelity \& Zero-FMA AVX-512 Engine}
+\label{sec:parity}
+% ============================================================================
+
+To close the formalization-to-execution gap~\cite{hansen2026navier}, Figure~\ref{fig:pipeline} illustrates \texttt{FuseCert}'s 3-way semantic-fidelity lock and 12-attack fail-closed red-team boundary.
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\sffamily\footnotesize]
+  % Stage 1: Lean Golden Emitter
+  \draw[rounded corners=3pt,draw=GRBlue,fill=GRBlueSoft,line width=0.85pt]
+    (0.0,1.45) rectangle (3.55,3.25);
+  \node[align=center,text=GRInk] at (1.775,2.78) {\textbf{1. Pure-\texttt{Init} Lean 4.37.0}\\ \textbf{\texttt{EmitGoldenVectors.lean}}};
+  \node[align=center,text=GRSlate] at (1.775,1.92) {106 decls $\cdot$ 5/5 kernels\\Emits 21 canonical checks\\\texttt{SHA-256 = 4cf84784...}};
+
+  % Stage 2: Z3 + Product-BFS Python
+  \draw[rounded corners=3pt,draw=AGVioletInk,fill=AGVioletSoft,line width=0.85pt]
+    (4.30,1.45) rectangle (7.95,3.25);
+  \node[align=center,text=GRInk] at (6.125,2.78) {\textbf{2. \texttt{Z3 5.5.0} + Product-BFS}\\ \textbf{\texttt{verify\_fusecert\_z3.py}}};
+  \node[align=center,text=GRSlate] at (6.125,1.92) {11/11 Z3 $\cdot$ 0 \texttt{unknown}\\SAT witness + UNSAT proof\\256-stage + 14/14 Flink};
+
+  % Stage 3: C++20 / AVX-512 Native Library
+  \draw[rounded corners=3pt,draw=GRGreen,fill=AGGreenSoft,line width=0.85pt]
+    (8.70,1.45) rectangle (12.45,3.25);
+  \node[align=center,text=GRInk] at (10.575,2.78) {\textbf{3. Zero-FMA \texttt{C++20/AVX-512}}\\ \textbf{\texttt{fusecert\_avx512.cpp}}};
+  \node[align=center,text=GRSlate] at (10.575,1.92) {FC1--FC4 vectorized kernels\\17.32x Fold $\cdot$ 898x vs Py\\AVX-512 = Scalar = Python};
+
+  % Stage 4: Fail-Closed Red-Team & Channel-1
+  \draw[rounded corners=3pt,draw=AGGoldInk,fill=AGGoldSoft,line width=0.90pt]
+    (13.20,1.45) rectangle (16.75,3.25);
+  \node[align=center,text=GRInk] at (14.975,2.78) {\textbf{4. Fail-Closed Red-Team}\\ \textbf{Cohort C (\texttt{ATK-01..12})}};
+  \node[align=center,text=GRSlate] at (14.975,1.92) {12/12 exploits rejected\\Strict schema + SHA-256\\Read-only Channel-1 audit};
+
+  % Connectors between top stages
+  \draw[<->,line width=0.95pt,color=GRBlueDeep] (3.55,2.35) -- (4.30,2.35);
+  \draw[<->,line width=0.95pt,color=AGVioletInk] (7.95,2.35) -- (8.70,2.35);
+  \draw[->,line width=0.95pt,color=GRGreen] (12.45,2.35) -- (13.20,2.35);
+
+  % Golden Parity Bus
+  \draw[rounded corners=2.5pt,draw=GRBlueDeep,fill=GRPill,line width=0.7pt]
+    (0.0,0.34) rectangle (12.45,1.16);
+  \node[align=center,text=GRInk,font=\sffamily\scriptsize] at (6.225,0.75)
+    {\textbf{3-Way Golden Parity Bus (\texttt{21/21}, \texttt{0} mismatches)}\\ \texttt{5} \texttt{FC1} Fusion $\cdot$ \texttt{6} \texttt{FC2} Retract $\cdot$ \texttt{7} \texttt{FC3} \texttt{ADT64} $\cdot$ \texttt{2} \texttt{FC4} RW $\cdot$ \texttt{1} \texttt{SHA-256}};
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (1.775,1.45) -- (1.775,1.16);
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (6.125,1.45) -- (6.125,1.16);
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (10.575,1.45) -- (10.575,1.16);
+
+  % Attack Strip under Stage 4
+  \draw[rounded corners=2.5pt,draw=AGGoldInk,fill=GRPill,line width=0.7pt]
+    (13.20,0.34) rectangle (16.75,1.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (14.975,0.75)
+    {\texttt{BUG1a}--\texttt{BUG4} + Tamper\\ \textbf{100\% Blocked (Fail-Closed)}};
+  \draw[->,dashed,line width=0.75pt,color=AGGoldInk] (14.975,1.45) -- (14.975,1.16);
+
+  % Bottom Epistemic Wall Bar
+  \draw[rounded corners=2pt,draw=GRBorder,fill=GRBlueSoft,line width=0.55pt]
+    (0.0,-0.34) rectangle (16.75,0.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (8.375,-0.09)
+    {\textbf{Epistemic Walls:} Strictly \texttt{0~B} GPU (\texttt{CUDA\_VISIBLE\_DEVICES=-1}) \textperiodcentered\ Sequential \texttt{concurrency=1} \textperiodcentered\ \texttt{-ffp-contract=off} \textperiodcentered\ \texttt{0} Sibling Writes};
+\end{tikzpicture}}
+\caption{Three-way semantic-fidelity lock and 12-attack fail-closed red-team pipeline of \texttt{FuseCert v1.0.0}. Pure-\texttt{Init} Lean~4.37.0 (\texttt{EmitGoldenVectors.lean}) emits \texttt{21} canonical golden checks verified bit-for-bit against independent \texttt{Z3~5.5.0}/Python and both \texttt{AVX-512F} and scalar C++20 native kernels before entering the \texttt{ATK-01..ATK-12} fail-closed red-team boundary.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{Cryptographic Golden Vector Lock (\texttt{21/21}, \texttt{0} Mismatches).}
+Running \texttt{EmitGoldenVectors.lean} inside Lean~4.37.0 deterministically emits \texttt{artifacts/golden\_vectors.json} (\texttt{SHA-256 = 4cf84784\allowbreak 09b6b8d1\allowbreak 9e40a6bf\allowbreak e48bd86b\allowbreak 3731b7f4\allowbreak e51a4c21\allowbreak 60eab256\allowbreak 1c65b02a}) containing \texttt{21} canonical cross-language checks: \texttt{1} \texttt{SHA-256} self-test (\texttt{"fusecert-v1.0.0"}), \texttt{5} \texttt{FC1} vectors (\texttt{3} disjoint fusion + \texttt{BUG1a} + \texttt{BUG1b}), \texttt{6} \texttt{FC2} vectors (\texttt{3} group fold + \texttt{2} \texttt{relTagEntry} + \texttt{BUG2}), \texttt{7} \texttt{FC3} vectors (\texttt{4} \texttt{packRelColKey} + \texttt{2} \texttt{relArity} + \texttt{BUG3}), and \texttt{2} \texttt{FC4} vectors (\texttt{1} ideal trace + \texttt{BUG4}). Executing \texttt{fusecert verify-golden} confirms \textbf{21/21} bit-exact passes with \textbf{0} mismatches across Lean~4.37.0, Python/\texttt{Z3}, and C++20/\texttt{AVX-512F}.
+
+\paragraph{Independent \texttt{Z3~5.5.0} Symbolic Verifier (\texttt{11/11}).}
+\texttt{proofs/\allowbreak symbolic/\allowbreak verify\_\allowbreak fusecert\_\allowbreak z3.py} independently encodes \texttt{FC1}--\texttt{FC4} in \texttt{Z3~5.5.0}~\cite{demoura2008z3} (\texttt{QF\_BV}, \texttt{QF\_LIA}, \texttt{QF\_UF}), checking both SAT anti-vacuity witnesses and UNSAT negated proof obligations across \texttt{11} obligations (\texttt{P1a}, \texttt{P1d}, \texttt{P1b}/\texttt{BUG1a}, \texttt{P1c}/\texttt{BUG1b}, \texttt{P1e\_\allowbreak GO256}, \texttt{P2a}, \texttt{P2b}/\texttt{BUG2}, \texttt{P3a}, \texttt{P3b}/\texttt{BUG3}, \texttt{P4a}, \texttt{P4b}/\texttt{BUG4}) with \textbf{11/11} passes and \textbf{0} \texttt{z3.unknown}.
+
+\paragraph{Zero-Dependency Zero-FMA C++20/\texttt{AVX-512F} Kernels.}
+\texttt{csrc/\allowbreak fusecert\_\allowbreak avx512.cpp} implements runtime-dispatched \texttt{AVX-512F} and bit-identical scalar fallback kernels compiled without floating-point contraction (\texttt{-ffp-contract=off} on Linux GCC/Clang; \texttt{/fp:precise} on MSVC): single-pass fused disjoint traversals (\texttt{FC1}), 8-lane 64-bit group fold accumulation (\texttt{sum}, \texttt{count}, \texttt{sum\_sq} via \texttt{\_mm512\_\allowbreak add\_\allowbreak epi64} / \texttt{\_mm512\_\allowbreak mullo\_\allowbreak epi64}, \texttt{FC2}), 8-lane bit-shift/mask \texttt{ADT64} key packing and unpacking (\texttt{FC3}), and vectorized 13-law batch read-write checking (\texttt{FC4}). Randomized differential fuzzing in \texttt{tests/\allowbreak test\_\allowbreak native\_\allowbreak parity.py} confirms \textbf{0} bit mismatches across \texttt{AVX-512F}, scalar, and Python on every kernel.
+
+% ============================================================================
+\section{Sealed CPU Cohorts \& Read-Only Channel-1 Audits}
+\label{sec:bench}
+% ============================================================================
+
+All benchmarks execute strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{0~B} GPU) via \texttt{bench/\allowbreak run\_\allowbreak all\_\allowbreak cohorts.py} and are sealed verbatim in \texttt{artifacts/\allowbreak phase1\_\allowbreak report.json}.
+
+\subsection{Cohort~A: Exhaustive Sweeps, $2^t$ Scaling, Flink \& RW Exploration}
+
+\begin{itemize}
+  \item \textbf{Gibbons--Oliveira 256-Stage Sweep:} Exhaustive product-automaton verification over all \texttt{256} 2-state, 2-letter stages confirms \textbf{100} fusion-safe stages and \textbf{156} failing stages (including canonical code \texttt{120}, $f(s,x)=(s \oplus x,\,s)$), with maximum shortest counterexample length \texttt{2} (strictly within the theoretical $2m^r - 1 = 7$ bound).
+  \item \textbf{Sharp 3-State vs.\ 4-State Threshold:} \texttt{Z3} confirms \texttt{UNSAT} (zero pairwise-without-joint triples) over \texttt{Fin 3}, while rejecting \texttt{BUG1b} on \texttt{Fin 4} fail-closed.
+  \item \textbf{Exponential $2^t$ Shortest Counterexamples:} Across $t \in \{1,\dots,8\}$ (\texttt{3, 5, 7, 9, 11, 13, 15, 17} stages, 2 states), shortest counterexample lengths scale exactly as $2^t \in \{2, 4, 8, 16, 32, 64, 128, 256\}$ (BFS-confirmed for $t=1..3$, direct divergence verified for $t=1..8$).
+  \item \textbf{Apache Flink Retraction Suite (\texttt{14/14}):} Certifies all \texttt{12} sound folds~\cite{carbone2015flink} (\texttt{flink\_sum}, \texttt{flink\_count}, \texttt{flink\_mean}, \texttt{flink\_\allowbreak sum\_\allowbreak sq}, \texttt{flink\_\allowbreak variance}, \texttt{flink\_\allowbreak max\_\allowbreak multiset}, \texttt{flink\_\allowbreak min\_\allowbreak multiset}, \texttt{flink\_\allowbreak count\_\allowbreak distinct}, \texttt{flink\_\allowbreak top\_\allowbreak k}, \texttt{flink\_\allowbreak sliding\_\allowbreak fifo\_\allowbreak max}, \texttt{flink\_\allowbreak sliding\_\allowbreak lifo\_\allowbreak min}, \texttt{dred\_\allowbreak reltag\_\allowbreak overflow}) and rejects both broken folds (\texttt{broken\_\allowbreak naive\_\allowbreak max} \texttt{BUG2}, \texttt{broken\_\allowbreak float64\_\allowbreak sum}) fail-closed.
+  \item \textbf{\texttt{FC4} RW Exploration Sweep ($\text{seed}=20261217$):} Across $m \in \{2, 4, 8, 12, 16\}$ state variables, fixed-length walks (lengths \texttt{2, 2, 4, 6, 8}) suffer \textbf{100\%} false-pass (\texttt{0.0\%} detection) on parity-gated interfaces, whereas single-start geometric walks (mean $\ell \in \{2, 4, 8, 12, 16\}$) detect the bug in \textbf{40.2\%, 43.8\%, 50.2\%, 49.0\%, 46.0\%} of runs with certified $\varepsilon{=}0.1$ sample floors of \texttt{40, 320, 1,920, 5,163, 10,240}.
+\end{itemize}
+
+\subsection{Cohort~B: Quiescent Zen~5 \texttt{AVX-512F} Benchmarks ($n_{\text{boot}}{=}5{,}000$)}
+
+Table~\ref{tab:cohort_b} reports median timings over \texttt{25} timed repeats (paired bootstrap $n_{\text{boot}}=5{,}000$) on a Ryzen~7 9800X3D (Zen~5, \texttt{AVX-512F}, \texttt{0~B} GPU) with \textbf{0} bit mismatches against both scalar C++20 and pure Python across every workload.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.10}
+\caption{Cohort~B Quiescent Zen~5 \texttt{AVX-512F} CPU Benchmarks (\texttt{artifacts/phase1\_report.json}, \texttt{25} repeats, $n_{\text{boot}}{=}5{,}000$, \texttt{0~B} GPU, \texttt{0} drift).}
+\label{tab:cohort_b}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\jdheadrow
+\textbf{Kernel Workload} & \textbf{Elements} & \textbf{Fast Path} & \textbf{Scalar / Seq} & \textbf{Python Ref} & \textbf{Throughput} & \textbf{vs.\ Base (95\% CI)} & \textbf{vs.\ Python} \\
+\midrule
+\texttt{FC1} Disjoint Traversal Fusion & 200,000 & \textbf{132.8~\textmu s} & 245.2~\textmu s & 16,898.9~\textmu s & 1,506.0~M/s & \textbf{1.85$\times$} \texttt{[1.82, 2.12]} & \textbf{127.25$\times$} \\
+\texttt{FC2} Retractable Group Fold & 200,000 & \textbf{42.0~\textmu s} & 727.3~\textmu s & 22,521.9~\textmu s & 4,761.9~M/s & \textbf{17.32$\times$} \texttt{[17.03, 18.24]} & \textbf{536.24$\times$} \\
+\texttt{FC3} \texttt{ADT64} \texttt{packRelColKey} & 200,000 & \textbf{65.4~\textmu s} & 252.8~\textmu s & 58,718.7~\textmu s & 3,058.1~M/s & \textbf{3.87$\times$} \texttt{[3.02, 4.44]} & \textbf{897.84$\times$} \\
+\texttt{FC4} RW Batch Law Checker ($m{=}4$) & 100,000 & \textbf{144.9~\textmu s} & 421.9~\textmu s & 99,547.3~\textmu s & 690.1~M/s & \textbf{2.91$\times$} \texttt{[2.81, 3.02]} & \textbf{687.01$\times$} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Read-Only Channel-1 Audits of \texttt{dred-egglog} \& \texttt{MathAbstract}}
+
+Reading live source files strictly read-only (\texttt{0} sibling writes; headless CI runs synthetic fallback fixtures when siblings are absent), \texttt{src/fusecert/channel1\_audit.py} audits two Constellation systems:
+\begin{itemize}
+  \item \textbf{\texttt{dred-egglog}~\cite{endres2026dred} (\texttt{types.go}, \texttt{engine.go}):} Extracts exact bit-widths (\texttt{RawID~32b}, \texttt{ClassID~32b}, \texttt{OpID~16b}, \texttt{RelID~16b}, \texttt{LatID~8b}), certifies \textbf{6/6} packed keys (\texttt{packTermAttrKey} 40/64b, \texttt{packTermLatKey} 40/64b, \texttt{makeRelTagKey} 24/32b, \texttt{packRelColKey} 56/64b, \texttt{packOpClassKey} 48/64b, \texttt{packAttrValKey} 40/64b) and \textbf{3/3} retractable summaries (\texttt{relTagEntry}, \texttt{attrValSet}, \texttt{baseLatSet}), and rejects synthetic \texttt{u32} \texttt{RelID} widening (\texttt{BUG3}) fail-closed.
+  \item \textbf{\texttt{MathAbstract}~\cite{endres2026mathabstract} (\texttt{dts\_egraph.rs}):} Certifies \texttt{EClassId = u32} layout width, verifies all \textbf{106} \texttt{dual\_const\_partner} arms (\texttt{104} exact 2-cycles plus \texttt{2} alias-canonicalizing paths \texttt{HasCompl.compl} and \texttt{Heyting.himp}, \texttt{0} broken), and certifies Klein-4 \texttt{r0} stage-swap bisimulation (\texttt{CERTIFIED\_STAGE\_SWAP\_BISIM}).
+\end{itemize}
+
+% ============================================================================
+\section{Twelve-Attack Fail-Closed Adversarial Red-Team Matrix}
+\label{sec:redteam}
+% ============================================================================
+
+Cohort~C (\texttt{bench/\allowbreak run\_\allowbreak all\_\allowbreak cohorts.py}, \texttt{tests/\allowbreak test\_\allowbreak channel1\_\allowbreak and\_\allowbreak redteam.py}) subjects all four formal laws and the cryptographic envelope to \texttt{12} adversarial exploits (\texttt{ATK-01}--\texttt{ATK-12}). Table~\ref{tab:redteam} documents the \textbf{12/12} fail-closed rejections.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\caption{Cohort~C Adversarial Red-Team Matrix (\texttt{12/12} Attacks Blocked Fail-Closed, \texttt{artifacts/phase1\_report.json}).}
+\label{tab:redteam}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\jdheadrow
+\textbf{ID} & \textbf{Adversarial Exploit Vector} & \textbf{Enforcing Exception / Gate} & \textbf{Outcome} \\
+\midrule
+\texttt{ATK-01} & Gibbons--Oliveira self-commuting stage naive fusion (\texttt{BUG1a}, len~2) & \texttt{FusionUnsafeError} (\texttt{FC1}) & \textbf{Blocked} \\
+\texttt{ATK-02} & Pairwise-fusing 4-state idempotent triple fused jointly (\texttt{BUG1b}) & \texttt{FusionUnsafeError} (\texttt{FC1}) & \textbf{Blocked} \\
+\texttt{ATK-03} & 7-stage $2^3{=}8$ exponential counterexample evading depth-7 fuzzing & \texttt{FusionUnsafeError} (\texttt{FC1}) & \textbf{Blocked} \\
+\texttt{ATK-04} & Naive running \texttt{max} retraction without multiset state (\texttt{BUG2}) & \texttt{RetractionUnsoundError} (\texttt{FC2}) & \textbf{Blocked} \\
+\texttt{ATK-05} & \texttt{relTagEntry} deletion at \texttt{count=0} causing unsigned underflow & \texttt{RetractionUnsoundError} (\texttt{FC2}) & \textbf{Blocked} \\
+\texttt{ATK-06} & Non-exact \texttt{float64} sum retraction cancellation ($10^{16}{+}1{-}10^{16}{=}0$) & \texttt{RetractionUnsoundError} (\texttt{FC2}) & \textbf{Blocked} \\
+\texttt{ATK-07} & Overlapping \texttt{ADT64} bitfields (\texttt{[0..15]} vs.\ \texttt{[8..23]}) & \texttt{LayoutCollisionError} (\texttt{FC3}) & \textbf{Blocked} \\
+\texttt{ATK-08} & \texttt{dred-egglog} \texttt{u32} \texttt{RelID} widening collision (\texttt{BUG3}) & \texttt{LayoutCollisionError} (\texttt{FC3}) & \textbf{Blocked} \\
+\texttt{ATK-09} & Chained layout rewrite silently truncating 16-bit field to 12 bits & \texttt{LayoutCollisionError} (\texttt{FC3}) & \textbf{Blocked} \\
+\texttt{ATK-10} & Depth-2 parity-gated read-write bomb passing depth-1 checks (\texttt{BUG4}) & \texttt{RWViolationError} (\texttt{FC4}) & \textbf{Blocked} \\
+\texttt{ATK-11} & Fixed-length or sub-$m/2$ exploration budget on RW interface & \texttt{RWViolationError} (\texttt{FC4}) & \textbf{Blocked} \\
+\texttt{ATK-12} & \texttt{z3.unknown}, rogue schema key, or 1-bit \texttt{SHA-256} tamper & \texttt{CertificateIntegrityError} (Env) & \textbf{Blocked} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{jdcallout}{Scope Boundaries \& Honest Limitations}
+\begin{enumerate}[itemsep=0.8pt,topsep=0.5pt,parsep=0pt]
+  \item \textbf{Finite-State Product Complexity (\texttt{FC1}):} Exact product-automaton BFS decides arbitrary $r$-stage pipelines over $m$ states within $2m^r - 1$ steps; pipelines with unbounded dynamic state spaces rely on structural disjointness (\texttt{disjoint\_state\_fusion}) or finite-state abstraction rather than explicit state enumeration.
+  \item \textbf{Exact Integer vs.\ Floating-Point Retraction (\texttt{FC2}):} Certified retractable folds cover exact integer group extensions, bounded counters, and multiset summaries; IEEE-754 floating-point sums are explicitly rejected fail-closed (\texttt{ATK-06}) because rounding breaks invertibility.
+  \item \textbf{Single-Word \texttt{ADT64} Packing (\texttt{FC3}):} Current \texttt{AVX-512F} packing kernels target 64-bit machine-word bitfields (\texttt{uint64\_t}); multi-word layouts ($\ge 128$ bits) compose logically via \texttt{adt\_rewrite\_compose\_sound} without vectorized single-instruction shift-pack lowering.
+  \item \textbf{Single-Node CPU Silicon Scope (Cohort~B):} Reported \texttt{AVX-512F} speedups (\texttt{1.85$\times$}--\texttt{17.32$\times$} vs.\ scalar/sequential, \texttt{127$\times$}--\texttt{898$\times$} vs.\ Python) measure quiescent L2/L3-resident arrays on a single Ryzen~7 9800X3D host CPU; distributed network/disk streaming I/O lies outside kernel scope.
+\end{enumerate}
+\end{jdcallout}
+
+\newpage
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{Strictly CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES=-1}, \texttt{0~B} GPU, Ollama \texttt{size\_vram=0}); Ryzen~7 9800X3D Zen~5 (\texttt{AVX-512F}); sequential \texttt{concurrency=1} verification.}
+  \jdreportrow{Lean~4.37.0 Tower}{\texttt{106} Pure-\texttt{Init} declarations (\texttt{88} audited public + \texttt{18} private helpers, \texttt{32} \texttt{Challenge.lean}; \texttt{0} Mathlib/\texttt{sorryAx}/\texttt{native\_decide}/\texttt{bv\_decide}/\texttt{grind}); \texttt{5/5} kernels (\texttt{palomar\_ready=true}); \texttt{10/10} neg controls.}
+  \jdreportrow{3-Way Parity \& SMT}{\texttt{21/21} golden vector checks (\texttt{0} mismatches, \texttt{SHA-256} locked); \texttt{11/11} \texttt{Z3~5.5.0} checks (\texttt{0} \texttt{z3.unknown}); \texttt{43/43} \texttt{pytest}, \texttt{0} \texttt{ruff}/\texttt{ty}.}
+  \jdreportrow{Cohorts \& Security}{\texttt{156/256} Gibbons--Oliveira; $2^t$ ($t{=}1..8$); \texttt{14/14} Flink; \texttt{17.32$\times$} \texttt{FC2} / \texttt{3.87$\times$} \texttt{FC3} / \texttt{2.91$\times$} \texttt{FC4} / \texttt{1.85$\times$} \texttt{FC1} (\texttt{0} drift); \texttt{6/6} \texttt{dred} keys; \texttt{106} \texttt{MathAbstract} arms; \texttt{12/12} red-team blocked.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility}{All Pure-\texttt{Init} Lean~4.37.0 proofs, cryptographic golden vectors, \texttt{Z3~5.5.0} checks, native C++20/\texttt{AVX-512F} builds, Cohort~A/B/C benchmarks, and \texttt{12/12} red-team gates reproduce strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{concurrency=1}) via: \texttt{sha256sum -c SHA256SUMS.txt}, \texttt{lake -d lean build}, \texttt{lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/\allowbreak VerifyAxioms.lean}, \texttt{(cd lean \&\& lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)}, \texttt{uv sync --locked --extra dev}, \texttt{uv run --no-sync python proofs/\allowbreak symbolic/\allowbreak verify\_\allowbreak fusecert\_\allowbreak z3.py}, \texttt{uv run --no-sync fusecert verify-golden}, and \texttt{uv run --no-sync pytest -v \&\& uv run --no-sync ruff check \&\& uv run --no-sync ty check}.}
+
+\natavail{Code, proof, and data availability}{Source code, Pure-\texttt{Init} Lean~4.37.0 proofs, 5-kernel Palomar comparator metadata, cryptographic golden vectors, and sealed Cohort~A/B/C artifacts are archived at \url{https://github.com/inSeas0n/fusecert-frontier}. Code (\texttt{src/}, \texttt{csrc/}, \texttt{bench/}, \texttt{tests/}, \texttt{proofs/}) is licensed under MIT (\texttt{LICENSE}); formal Lean~4.37.0 proofs, golden vectors, and sealed benchmark data under CC0-1.0 (\texttt{LICENSE-DATA-CC0}); and this technical report and vector figures (\texttt{paper/}) under CC-BY-4.0 (\texttt{LICENSE-DOCS-CC-BY-4.0}).}
+
+\natavail{AI assistance and affiliation disclaimer}{Author Jordan~D.\ Endres used Gemini~4 Neon~xHigh for drafting, refactoring, and verification automation; all \texttt{106} Lean~4.37.0 declarations (\texttt{88} audited public theorems), \texttt{5/5} independent kernel audits, \texttt{10/10} failing negative controls, \texttt{11/11} \texttt{Z3~5.5.0} symbolic checks, C++20/\texttt{AVX-512F} kernels, \texttt{21/21} 3-way golden checks, and sealed Cohort~A/B/C artifacts were independently machine-checked. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\balance
+\end{document}
